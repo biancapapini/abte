@@ -26,8 +26,10 @@ export type ProfissionalPublico = {
   telefones: string[];
   instagram: string;
   // Sem Facebook desde 04/11/2026: o dado continua no cadastro do painel,
-  // mas não vai ao site.
-  email: string;
+  // mas não vai ao site. E-mail (08/12/2026): só a indicação de que existe;
+  // o endereço não vai ao HTML (robôs copiavam os e-mails para golpes). O
+  // botão pede o endereço ao servidor no clique (app/profissionais/acoes.ts).
+  temEmail: boolean;
   // Campos extras (08/11/2026): endereço do consultório, site, outros perfis
   // e a lista de cidades (o local acima junta cidades e UF). Os e-mails
   // extras ficam só no painel.
@@ -44,7 +46,7 @@ export type ProfissionalPublico = {
 // Lista fechada dos campos que vão ao navegador (conferida nos testes).
 export const CAMPOS_PUBLICOS_DO_PROFISSIONAL = [
   "id", "tipo", "tratamento", "nome", "registro", "metodos", "local", "pais", "uf", "telerreabilitacao",
-  "whatsapp", "telefones", "instagram", "email", "endereco", "site", "outrosPerfis", "cidades", "bio", "foto",
+  "whatsapp", "telefones", "instagram", "temEmail", "endereco", "site", "outrosPerfis", "cidades", "bio", "foto",
 ] as const satisfies readonly (keyof ProfissionalPublico)[];
 
 // "Cidade Um, Cidade Dois / SP" no Brasil; nos outros países, o nome do país.
@@ -71,7 +73,7 @@ export function paraProfissionalPublico(profissional: Profissional, foto: Imagem
     whatsapp: profissional.whatsapp,
     telefones: [...profissional.telefones],
     instagram: profissional.instagram,
-    email: profissional.email,
+    temEmail: profissional.email.trim() !== "",
     endereco: profissional.endereco,
     // Só links http(s) chegam ao navegador (conferido de novo aqui).
     site: /^https?:\/\//i.test(profissional.site) ? profissional.site : "",

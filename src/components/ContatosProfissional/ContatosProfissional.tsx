@@ -1,5 +1,6 @@
 import { IconeEmail, IconeInstagram, IconeSite, IconeTelefone, IconeWhatsapp } from "@/components/Icones/Icones";
 import { telefoneParaLeitura } from "@/lib/contatos";
+import { BotaoEmailProfissional } from "./BotaoEmailProfissional";
 import estilos from "./ContatosProfissional.module.css";
 
 type Props = {
@@ -7,7 +8,9 @@ type Props = {
   whatsapp: string;
   telefones: string[];
   instagram: string;
-  email: string;
+  // E-mail (08/12/2026): só se existe; o endereço vem do servidor no clique.
+  temEmail: boolean;
+  profissionalId: string;
   // Desde 08/11/2026: site e outros perfis (o card mostra só o site; o popup, os dois).
   site?: string;
   outrosPerfis?: { rotulo: string; url: string }[];
@@ -19,8 +22,8 @@ type Props = {
 // site em 04/11/2026 (o dado continua no cadastro do painel). O telefone abre
 // a ligação (tel:); o número vai no nome acessível e, com mais de um, o
 // rótulo visível ganha a ordem ("Telefone 2").
-export function ContatosProfissional({ nomeCompleto, whatsapp, telefones, instagram, email, site = "", outrosPerfis = [] }: Props) {
-  if (!whatsapp && telefones.length === 0 && !instagram && !email && !site && outrosPerfis.length === 0) return null;
+export function ContatosProfissional({ nomeCompleto, whatsapp, telefones, instagram, temEmail, profissionalId, site = "", outrosPerfis = [] }: Props) {
+  if (!whatsapp && telefones.length === 0 && !instagram && !temEmail && !site && outrosPerfis.length === 0) return null;
   const novaAba = { target: "_blank", rel: "noopener noreferrer" } as const;
 
   return (
@@ -50,12 +53,12 @@ export function ContatosProfissional({ nomeCompleto, whatsapp, telefones, instag
           </a>
         </li>
       )}
-      {email && (
+      {temEmail && (
         <li>
-          <a href={`mailto:${email}`} className={`${estilos.contato} ${estilos.email}`}>
+          <BotaoEmailProfissional profissionalId={profissionalId} nomeCompleto={nomeCompleto} className={`${estilos.contato} ${estilos.email}`}>
             <IconeEmail className={estilos.iconeContato} />
             E-mail
-          </a>
+          </BotaoEmailProfissional>
         </li>
       )}
       {site && (

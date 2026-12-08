@@ -23,6 +23,9 @@
   font-size: var(--font-size-small);
   line-height: var(--leading-compact);
   text-decoration: none;
+  /* O e-mail é um botão (08/12/2026): mesma fonte e cursor dos links. */
+  font-family: inherit;
+  cursor: pointer;
   transition: background-color var(--interacao-duracao) var(--interacao-curva), color var(--interacao-duracao) var(--interacao-curva);
 }
 

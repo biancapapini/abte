@@ -11,7 +11,7 @@ import { resumirTexto } from "@/lib/texto";
 import estilos from "./CardProfissional.module.css";
 
 // Dados que o card mostra (já validados e padronizados no painel).
-export type ProfissionalDoCard = Omit<ProfissionalPublico, "id" | "tipo">;
+export type ProfissionalDoCard = Omit<ProfissionalPublico, "tipo">;
 
 // Tamanho da apresentação no card (28/10/2026); o texto completo fica no popup.
 export const LIMITE_DA_APRESENTACAO_NO_CARD = 140;
@@ -28,7 +28,7 @@ export function nomeCompletoDoProfissional({ tratamento, nome }: Pick<Profission
 // (texto alternativo cadastrado nela); sem foto, o ícone de usuário. "Ver mais"
 // (e o clique em qualquer ponto do card fora de links e botões) abre o popup.
 export function CardProfissional({ profissional, aoVerMais }: { profissional: ProfissionalDoCard; aoVerMais: () => void }) {
-  const { registro, metodos, local, telerreabilitacao, whatsapp, telefones, instagram, email, site, bio, foto } = profissional;
+  const { registro, metodos, local, telerreabilitacao, whatsapp, telefones, instagram, temEmail, site, bio, foto } = profissional;
   const nomeCompleto = nomeCompletoDoProfissional(profissional);
   const verMaisRef = useRef<HTMLButtonElement>(null);
 
@@ -69,7 +69,7 @@ export function CardProfissional({ profissional, aoVerMais }: { profissional: Pr
         <MetodosProfissional metodos={metodos} />
         {bio && <p className={estilos.texto}>{resumirTexto(bio, LIMITE_DA_APRESENTACAO_NO_CARD)}</p>}
         {/* Card resumido (08/11/2026): cidades no local e o site; endereço e outros perfis ficam no popup. */}
-        <ContatosProfissional nomeCompleto={nomeCompleto} whatsapp={whatsapp} telefones={telefones} instagram={instagram} email={email} site={site} />
+        <ContatosProfissional nomeCompleto={nomeCompleto} whatsapp={whatsapp} telefones={telefones} instagram={instagram} temEmail={temEmail} profissionalId={profissional.id} site={site} />
         <div className={estilos.rodape}>
           <Botao ref={verMaisRef} variante="secundario" onClick={abrir} aria-haspopup="dialog">
             Ver mais<span className="somente-leitor"> sobre {nomeCompleto}</span>
