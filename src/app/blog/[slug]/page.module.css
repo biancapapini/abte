@@ -33,7 +33,7 @@
   max-width: calc(var(--font-size-h2) * 14);
   color: var(--color-primary);
   font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-light);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--leading-snug);
   text-wrap: balance;
 }
@@ -97,4 +97,10 @@
   color: var(--color-text);
   font-size: var(--font-size-small);
   line-height: var(--leading-normal);
+}
+
+/* Subtítulos do texto do post em negrito (14/12/2026, pedido da ABTE). */
+.conteudo h2,
+.conteudo h3 {
+  font-weight: var(--font-weight-semibold);
 }
