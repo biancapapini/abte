@@ -42,9 +42,9 @@ export function FormularioPost({ acao, post, capa, categorias, tags, rotuloPubli
   const resumoRef = useRef<HTMLDivElement>(null);
   // Com uma capa da biblioteca escolhida, o aviso da capa antiga sai da tela.
   const [temCapa, setTemCapa] = useState(Boolean(capa));
-  // Imagem no texto (29/10/2026): com uma imagem inserida, o texto passa a
-  // ser lido como Markdown restrito (os posts importados já são).
-  const [emMarkdown, setEmMarkdown] = useState(post?.formatoConteudo === "markdown");
+  // 14/12/2026: todo post novo ou editado no painel é gravado como Markdown
+  // restrito, para o negrito, o itálico e o subtítulo funcionarem sem depender
+  // de inserir uma imagem antes (a ABTE não conseguia usar **negrito**).
   const [inserindo, setInserindo] = useState(false);
   const [anuncioDoTexto, setAnuncioDoTexto] = useState("");
   const conteudoRef = useRef<HTMLTextAreaElement>(null);
@@ -60,9 +60,29 @@ export function FormularioPost({ acao, post, capa, categorias, tags, rotuloPubli
     const antes = campo.value.slice(0, inicio);
     const separadorAntes = antes === "" || antes.endsWith("\n\n") ? "" : antes.endsWith("\n") ? "\n" : "\n\n";
     campo.setRangeText(`${separadorAntes}![${alt}](midia:${escolha.id})\n\n`, inicio, campo.selectionEnd ?? inicio, "end");
-    setEmMarkdown(true);
     setInserindo(false);
     setAnuncioDoTexto("Imagem inserida no texto do post.");
+    setAlterado(true);
+    campo.focus();
+  }
+
+  // Botões de formatação: envolvem o trecho selecionado (ou deixam um exemplo
+  // selecionado para a pessoa escrever por cima).
+  function formatar(marca: "**" | "*" | "##") {
+    const campo = conteudoRef.current;
+    if (!campo) return;
+    const inicio = campo.selectionStart;
+    const fim = campo.selectionEnd;
+    const selecionado = campo.value.slice(inicio, fim);
+    if (marca === "##") {
+      const antes = campo.value.slice(0, inicio);
+      const separador = antes === "" || antes.endsWith("\n\n") ? "" : antes.endsWith("\n") ? "\n" : "\n\n";
+      const texto = selecionado || "Subtítulo";
+      campo.setRangeText(`${separador}## ${texto}\n\n`, inicio, fim, "end");
+    } else {
+      const texto = selecionado || (marca === "**" ? "texto em negrito" : "texto em itálico");
+      campo.setRangeText(`${marca}${texto}${marca}`, inicio, fim, "end");
+    }
     setAlterado(true);
     campo.focus();
   }
@@ -114,14 +134,21 @@ export function FormularioPost({ acao, post, capa, categorias, tags, rotuloPubli
           <label htmlFor="conteudo" className={classes.rotulo}>
             Conteúdo <span aria-hidden="true">*</span>
           </label>
-          {emMarkdown && <input type="hidden" name="formatoConteudo" value="markdown" />}
+          <input type="hidden" name="formatoConteudo" value="markdown" />
           <p id="conteudo-ajuda" className={classes.ajuda}>
-            {emMarkdown
-              ? "Texto em Markdown restrito: parágrafos separados por uma linha em branco, ## para subtítulo, **negrito**, *itálico*, listas com - e imagens como ![descrição](midia:id), que o botão abaixo insere."
-              : "Parágrafos separados por uma linha em branco. Ao inserir uma imagem no texto, o post passa a usar Markdown restrito (**negrito**, *itálico*, ## para subtítulo)."}
+            Parágrafos separados por uma linha em branco. Selecione um trecho e use os botões abaixo para negrito, itálico e subtítulo (ou escreva **negrito**, *itálico* e ## subtítulo). Listas começam com - e as imagens entram pelo botão &ldquo;Inserir imagem no texto&rdquo;.
           </p>
           <textarea ref={conteudoRef} id="conteudo" name="conteudo" defaultValue={post?.conteudo} rows={15} className={classes.areaDeTexto} required aria-describedby="conteudo-ajuda" />
           <div className={classes.botoes}>
+            <Botao type="button" variante="secundario" onClick={() => formatar("**")} aria-label="Negrito: envolve o texto selecionado em dois asteriscos">
+              <strong>N</strong> Negrito
+            </Botao>
+            <Botao type="button" variante="secundario" onClick={() => formatar("*")} aria-label="Itálico: envolve o texto selecionado em um asterisco">
+              <em>I</em> Itálico
+            </Botao>
+            <Botao type="button" variante="secundario" onClick={() => formatar("##")} aria-label="Subtítulo: transforma a linha em subtítulo">
+              Subtítulo
+            </Botao>
             <Botao type="button" variante="secundario" onClick={() => setInserindo(!inserindo)} aria-expanded={inserindo} aria-controls="inserir-imagem-no-texto">
               {inserindo ? "Fechar envio de imagem" : "Inserir imagem no texto"}
             </Botao>
