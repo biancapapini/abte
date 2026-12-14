@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   // Site público liberado para os buscadores (14/12/2026). Painel, conta da
   // loja e página de revisão seguem com noindex nas próprias páginas.
   metadataBase: new URL("https://www.abteescoliose.com.br"),
+  applicationName: "ABTE",
+  openGraph: { siteName: "ABTE" },
 };
 
 // Liga o movimento de entrada (componente Revelar) antes da primeira pintura,
@@ -38,6 +40,19 @@ export default function LayoutRaiz({ children }: Readonly<{ children: React.Reac
     <html lang="pt-BR" className={publicSans.className} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_DO_MOVIMENTO }} />
+        {/* Nome do site para o Google (14/12/2026): "ABTE", e não o nome do endereço antigo. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "ABTE",
+              alternateName: "Associação Brasileira de Tratamento da Escoliose",
+              url: "https://www.abteescoliose.com.br/",
+            }),
+          }}
+        />
       </head>
       <body>{children}</body>
     </html>
