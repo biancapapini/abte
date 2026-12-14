@@ -21,12 +21,14 @@ const LIMITE_DO_TITULO = 200;
 type PropsFormularioPost = {
   acao: (anterior: RespostaDoPost, dados: FormData) => Promise<RespostaDoPost>;
   // Sem post: formulário de criação. Com post: edição, com os valores atuais.
-  post?: Pick<Post, "id" | "titulo" | "imagem" | "conteudo" | "categoria" | "tags" | "formatoConteudo"> & { dataDePublicacao?: string };
+  post?: Pick<Post, "id" | "titulo" | "imagem" | "conteudo" | "categoria" | "tags" | "formatoConteudo"> & { dataDePublicacao?: string; autorNome?: string };
   // Categorias (a inativa vem com "(inativa)" no nome) e tags fora da lixeira.
   categorias: OpcaoDeTopico[];
   tags: OpcaoDeTopico[];
   // Capa atual da biblioteca de mídia (imagem null: foi para a lixeira).
   capa: EscolhaDeImagem;
+  // Foto do autor da biblioteca (null: sem foto, a página mostra as iniciais).
+  fotoDoAutor?: EscolhaDeImagem;
   rotuloPublicar: string;
   rotuloRascunho: string;
   // Item na lixeira (04/11/2026): só salva como rascunho; publicar exige restaurar.
@@ -37,7 +39,7 @@ type PropsFormularioPost = {
 
 // Formulário de post do blog, usado em "Adicionar Novo Post" e em "Editar Post".
 // Erros voltam da ação em português, sem perder o que foi digitado.
-export function FormularioPost({ acao, post, capa, categorias, tags, rotuloPublicar, rotuloRascunho, naLixeira = false, situacao }: PropsFormularioPost) {
+export function FormularioPost({ acao, post, capa, fotoDoAutor = null, categorias, tags, rotuloPublicar, rotuloRascunho, naLixeira = false, situacao }: PropsFormularioPost) {
   const [resposta, enviar, salvando] = useActionState(acao, null);
   const resumoRef = useRef<HTMLDivElement>(null);
   // Com uma capa da biblioteca escolhida, o aviso da capa antiga sai da tela.
@@ -191,6 +193,22 @@ export function FormularioPost({ acao, post, capa, categorias, tags, rotuloPubli
             <span className={classes.enderecoAntigo}>{post.imagem}</span>
           </p>
         )}
+      </SecaoDoFormulario>
+
+      <SecaoDoFormulario titulo="Autor" descricao="Aparece no alto do post. Sem foto, o site mostra as iniciais do nome. Sem nome, mostra ABTE.">
+        <div className={classes.grupo}>
+          <label htmlFor="autorNome" className={classes.rotulo}>Nome do autor</label>
+          <input type="text" id="autorNome" name="autorNome" defaultValue={post?.autorNome} maxLength={100} className={classes.entrada} placeholder="Ex.: Dra. Aline Granato" />
+        </div>
+        <ImagemDoItem
+          nome="autorMidiaId"
+          rotulo="Foto do autor (opcional)"
+          inicial={fotoDoAutor}
+          dono={{ tipo: "post", id: post?.id ?? null, campo: "autor" }}
+          proporcao="quadrada (aparece num círculo pequeno)"
+          erro={resposta?.erros?.autorMidiaId}
+          aoMudar={() => setAlterado(true)}
+        />
       </SecaoDoFormulario>
 
       <SecaoDoFormulario titulo="Data de publicação" descricao="Define a ordem no blog: os mais recentes aparecem primeiro. Deixe vazio para usar a data de hoje.">

@@ -22,14 +22,17 @@ export default async function PaginaEditarPost({ params }: { params: Promise<{ i
   const [categorias, tags] = await Promise.all([listarTopicosAtivos("categoriaDePost"), listarTopicosAtivos("tagDePost")]);
   const capa = post.capaMidiaId ? { id: post.capaMidiaId, imagem: (await imagensAtivasPorId([post.capaMidiaId])).get(post.capaMidiaId) ?? null } : null;
 
+  const fotoDoAutor = post.autorMidiaId ? { id: post.autorMidiaId, imagem: (await imagensAtivasPorId([post.autorMidiaId])).get(post.autorMidiaId) ?? null } : null;
+
   return (
     <div>
       <CabecalhoDoPainel trilha={[{ rotulo: "Visão geral", href: "/admin" }, { rotulo: "Blog", href: "/admin/blog" }, { rotulo: "Editar post" }]} titulo="Editar post" descricao={`"${post.titulo}". Os campos com * são obrigatórios; o endereço do post não muda ao trocar o título.`} />
       {post.excluidoEm && <AvisoDeLixeira colecao="posts" id={post.id} />}
       <FormularioPost
         acao={atualizarPost}
-        post={{ id: post.id, titulo: post.titulo, imagem: post.imagem, conteudo: post.conteudo, categoria: post.categoria, tags: post.tags, formatoConteudo: post.formatoConteudo, dataDePublicacao: post.publicadoEm ? post.publicadoEm.toLocaleDateString("sv-SE", { timeZone: "America/Recife" }) : undefined }}
+        post={{ id: post.id, titulo: post.titulo, imagem: post.imagem, conteudo: post.conteudo, categoria: post.categoria, tags: post.tags, formatoConteudo: post.formatoConteudo, autorNome: post.autorNome, dataDePublicacao: post.publicadoEm ? post.publicadoEm.toLocaleDateString("sv-SE", { timeZone: "America/Recife" }) : undefined }}
         capa={capa}
+        fotoDoAutor={fotoDoAutor}
         categorias={opcoesDeCategoriaNoPainel(categorias)}
         tags={tags.map(({ id, nome }) => ({ id, nome }))}
         rotuloPublicar="Salvar e publicar"

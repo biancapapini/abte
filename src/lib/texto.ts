@@ -42,3 +42,19 @@ export function resumirTexto(texto: string, limite: number): string {
 export function paragrafosDoTexto(texto: string): string[] {
   return (texto ?? "").split(/\r?\n/u).map(normalizarEspacos).filter(Boolean);
 }
+
+// Iniciais para o avatar do autor (14/12/2026): primeira letra do primeiro e
+// do último nome, sem os tratamentos (Dr., Dra., Ft., Prof....). Sem nome
+// útil, devolve "?".
+const TRATAMENTOS = new Set(["dr", "dra", "drs", "ft", "fts", "fisio", "prof", "profa", "me", "ma", "msc", "phd", "sr", "sra"]);
+
+export function iniciaisDoNome(nome: string): string {
+  const partes = nome
+    .split(/\s+/)
+    .map((parte) => parte.replace(/[^\p{L}]/gu, ""))
+    .filter((parte) => parte && !TRATAMENTOS.has(parte.toLowerCase()));
+  if (partes.length === 0) return "?";
+  const primeira = Array.from(partes[0])[0];
+  const ultima = partes.length > 1 ? Array.from(partes[partes.length - 1])[0] : "";
+  return (primeira + ultima).toLocaleUpperCase("pt-BR");
+}

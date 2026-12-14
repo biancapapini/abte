@@ -10,6 +10,7 @@ import Link from "next/link";
 import { dataDoPost, lerPosts, lerTopicos } from "@/lib/dados/colecoes";
 import type { Topico } from "@/lib/dados/tipos";
 import { categoriaVisivelNoSite } from "@/lib/topicos";
+import { iniciaisDoNome } from "@/lib/texto";
 import { ImagemDaMidia } from "@/components/ImagemDaMidia/ImagemDaMidia";
 import { imagensAtivasPorId } from "@/lib/midia/exibicao";
 import { capaParaExibir } from "@/lib/capaDoPost";
@@ -48,7 +49,7 @@ export default async function PaginaPost({ params }: { params: Promise<{ slug: s
   // Markdown restrito (posts importados) ou texto puro (posts do painel).
   const blocos = post.formatoConteudo === "markdown" ? lerMarkdownRestrito(post.conteudo) : null;
   // Capa e imagens do conteúdo numa leitura só; só as fora da lixeira.
-  const imagens = await imagensAtivasPorId([post.capaMidiaId, ...(blocos ? midiasDoMarkdown(blocos) : [])]);
+  const imagens = await imagensAtivasPorId([post.capaMidiaId, post.autorMidiaId, ...(blocos ? midiasDoMarkdown(blocos) : [])]);
   // Categoria (visível: ativa e fora da lixeira) e tags fora da lixeira,
   // classificação de 25/10/2026; a categoria leva ao filtro do /blog.
   const categoriaLida = ehIdDeDocumentoValido(post.categoria) ? (await lerTopicos("categoriaDePost").doc(post.categoria).get()).data() : undefined;
@@ -79,7 +80,20 @@ export default async function PaginaPost({ params }: { params: Promise<{ slug: s
               <h1 className={`tipo-h1 ${estilos.titulo}`}>{post.titulo}</h1>
               <div className={estilos.meta}>
                 {dataFormatada && <span className={estilos.data}>{dataFormatada}</span>}
-                <span className={estilos.autor}>ABTE</span>
+                {post.autorNome ? (
+                  <span className={estilos.autorComFoto}>
+                    {post.autorMidiaId && imagens.get(post.autorMidiaId) ? (
+                      <span className={estilos.fotoDoAutor}>
+                        <ImagemDaMidia variantes={imagens.get(post.autorMidiaId)!.variantes} alt="" largura={imagens.get(post.autorMidiaId)!.largura} altura={imagens.get(post.autorMidiaId)!.altura} sizes="48px" className={estilos.fotoDoAutorImagem} />
+                      </span>
+                    ) : (
+                      <span className={estilos.iniciaisDoAutor} aria-hidden="true">{iniciaisDoNome(post.autorNome)}</span>
+                    )}
+                    <span className={estilos.autor}>{post.autorNome}</span>
+                  </span>
+                ) : (
+                  <span className={estilos.autor}>ABTE</span>
+                )}
                 {categoria && (
                   <Link href={`/blog?categoria=${categoria.slug}`} className={estilos.categoria}>
                     {categoria.nome}

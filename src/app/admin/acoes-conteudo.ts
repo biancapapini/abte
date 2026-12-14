@@ -34,7 +34,7 @@ function lerStatus(dados: FormData): "publicado" | "rascunho" {
 
 // Sem o campo antigo "imagem" (endereço da capa): ele saiu do formulário e o
 // valor já gravado não é alterado (ver lib/gravacao/posts.ts).
-function lerDadosDoPost(dados: FormData, capaMidiaId: string | null): DadosDoPost {
+function lerDadosDoPost(dados: FormData, capaMidiaId: string | null, autorMidiaId: string | null): DadosDoPost {
   const titulo = lerTextoDoFormulario(dados, "titulo", { rotulo: "Título", limite: LIMITE_TITULO });
   // Categoria opcional (vazio: sem categoria); a existência da categoria e
   // das tags é conferida na gravação (lib/gravacao/posts.ts).
@@ -55,6 +55,8 @@ function lerDadosDoPost(dados: FormData, capaMidiaId: string | null): DadosDoPos
     // Markdown restrito. Sem o campo, o formato gravado não muda.
     ...(dados.get("formatoConteudo") === "markdown" ? { formatoConteudo: "markdown" as const } : {}),
     ...lerDataDePublicacao(dados),
+    autorNome: lerTextoDoFormulario(dados, "autorNome", { rotulo: "Autor", limite: 100 }).trim(),
+    autorMidiaId,
   };
 }
 
@@ -101,7 +103,7 @@ function lerDadosDoArtigo(dados: FormData, imagemMidiaId: string | null): DadosD
 
 // Resposta do formulário de post (useActionState): só existe quando algo dá
 // errado; com sucesso, a ação leva de volta para a lista.
-export type RespostaDoPost = { ok: false; mensagem: string; erros?: { capaMidiaId?: string; categoria?: string } } | null;
+export type RespostaDoPost = { ok: false; mensagem: string; erros?: { capaMidiaId?: string; categoria?: string; autorMidiaId?: string } } | null;
 
 // Cria (sem id) ou atualiza (com id) um post. Erros voltam para a tela em
 // português, sem perder o que foi digitado.
@@ -109,9 +111,12 @@ async function gravarPostDoFormulario(usuario: UsuarioDoPainel, id: string | nul
   const capa = lerIdDaMidiaEscolhida(formData.get("capaMidiaId"));
   if (!capa.ok) return { ok: false, mensagem: "Confira os campos marcados.", erros: { capaMidiaId: "Capa inválida. Escolha a capa de novo." } };
 
+  const fotoDoAutor = lerIdDaMidiaEscolhida(formData.get("autorMidiaId"));
+  if (!fotoDoAutor.ok) return { ok: false, mensagem: "Confira os campos marcados.", erros: { autorMidiaId: "Foto do autor inválida. Escolha a foto de novo." } };
+
   let dados: DadosDoPost;
   try {
-    dados = lerDadosDoPost(formData, capa.id);
+    dados = lerDadosDoPost(formData, capa.id, fotoDoAutor.id);
   } catch (erro) {
     // Só as mensagens da validação (em português) chegam aqui.
     return { ok: false, mensagem: erro instanceof Error ? erro.message : "Confira os campos." };
@@ -124,6 +129,7 @@ async function gravarPostDoFormulario(usuario: UsuarioDoPainel, id: string | nul
     }
     await completarDonos(usuario, async (autor) => {
       await completarDonoDasMidias(firestoreAdmin(), [dados.capaMidiaId], "post", "capa", gravado.id, autor);
+      await completarDonoDasMidias(firestoreAdmin(), [dados.autorMidiaId ?? null], "post", "autor", gravado.id, autor);
       await completarDonoDasMidias(firestoreAdmin(), idsDasImagensNoTexto(dados.conteudo), "post", "corpo", gravado.id, autor);
     });
   } catch (erro) {

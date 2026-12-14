@@ -7,7 +7,7 @@
 import { ehIdDeDocumentoValido } from "../validacao.ts";
 
 export const CAMPOS_POR_TIPO_DE_DONO = {
-  post: ["capa", "corpo"],
+  post: ["capa", "corpo", "autor"],
   artigo: ["imagem"],
   produto: ["galeria"],
   profissional: ["foto"],
@@ -42,6 +42,7 @@ export const ROTULOS_DOS_DONOS: Record<TipoDeDono, string> = {
 export const ROTULOS_DOS_CAMPOS: Record<CampoDoDono, string> = {
   capa: "capa",
   corpo: "imagem no texto",
+  autor: "foto do autor",
   imagem: "imagem",
   galeria: "galeria",
   foto: "foto",

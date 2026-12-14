@@ -34,6 +34,9 @@ export type DadosDoPost = {
   // Data de publicação escolhida no painel (14/12/2026). Ausente: não mexe
   // no que já existe (post novo vale a data de criação).
   publicadoEm?: Date;
+  // Autor (14/12/2026): nome e foto da biblioteca. Ausentes: não mexe no que existe.
+  autorNome?: string;
+  autorMidiaId?: string | null;
 };
 
 // regerarSlug: só quando alguém pede explicitamente um endereço novo a partir
@@ -42,7 +45,7 @@ export type DadosDoPost = {
 // extras: campos copiados na duplicação (resumo, idioma...), gravados junto.
 export type OpcoesDoPost = { regerarSlug?: boolean; autor?: AutorDaAlteracao; extras?: Record<string, unknown>; resumoDoRegistro?: string };
 
-type Falha = { ok: false; mensagem: string; campo?: "capaMidiaId" | "categoria" };
+type Falha = { ok: false; mensagem: string; campo?: "capaMidiaId" | "categoria" | "autorMidiaId" };
 
 // Cria (id null) ou atualiza um post. O campo antigo "imagem" (endereço de
 // capa digitado) nunca é gravado nem apagado aqui: o valor que já existe fica
@@ -71,6 +74,10 @@ export async function gravarPost(db: Firestore, id: string | null, dados: DadosD
 
   if (!(await escolhaDeMidiaValida(db, dados.capaMidiaId, atual?.get("capaMidiaId") ?? null))) {
     return { ok: false, mensagem: MENSAGEM_CAPA_INDISPONIVEL, campo: "capaMidiaId" };
+  }
+
+  if (dados.autorMidiaId !== undefined && !(await escolhaDeMidiaValida(db, dados.autorMidiaId, atual?.get("autorMidiaId") ?? null))) {
+    return { ok: false, mensagem: "A foto do autor não está mais na biblioteca. Envie a foto de novo.", campo: "autorMidiaId" };
   }
 
   const agora = new Date();
