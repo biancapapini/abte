@@ -141,10 +141,10 @@ export function FormularioPost({ acao, post, capa, categorias, tags, rotuloPubli
           <textarea ref={conteudoRef} id="conteudo" name="conteudo" defaultValue={post?.conteudo} rows={15} className={classes.areaDeTexto} required aria-describedby="conteudo-ajuda" />
           <div className={classes.botoes}>
             <Botao type="button" variante="secundario" onClick={() => formatar("**")} aria-label="Negrito: envolve o texto selecionado em dois asteriscos">
-              <strong>N</strong> Negrito
+              <strong>Negrito</strong>
             </Botao>
             <Botao type="button" variante="secundario" onClick={() => formatar("*")} aria-label="Itálico: envolve o texto selecionado em um asterisco">
-              <em>I</em> Itálico
+              <em>Itálico</em>
             </Botao>
             <Botao type="button" variante="secundario" onClick={() => formatar("##")} aria-label="Subtítulo: transforma a linha em subtítulo">
               Subtítulo
