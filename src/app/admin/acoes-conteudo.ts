@@ -54,7 +54,19 @@ function lerDadosDoPost(dados: FormData, capaMidiaId: string | null): DadosDoPos
     // Imagem inserida no texto (29/10/2026): o texto passa a ser lido como
     // Markdown restrito. Sem o campo, o formato gravado não muda.
     ...(dados.get("formatoConteudo") === "markdown" ? { formatoConteudo: "markdown" as const } : {}),
+    ...lerDataDePublicacao(dados),
   };
+}
+
+// Data de publicação opcional (AAAA-MM-DD, meio-dia em Brasília para não
+// virar o dia anterior). Vazia ou inválida: não altera a data gravada.
+function lerDataDePublicacao(dados: FormData): { publicadoEm?: Date } {
+  const texto = dados.get("dataDePublicacao");
+  if (typeof texto !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) return {};
+  const data = new Date(`${texto}T12:00:00-03:00`);
+  const limite = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  if (Number.isNaN(data.getTime()) || data.getFullYear() < 2000 || data > limite) return {};
+  return { publicadoEm: data };
 }
 
 // Imagens enviadas pelo formulário de um item novo têm o dono sem id: ao

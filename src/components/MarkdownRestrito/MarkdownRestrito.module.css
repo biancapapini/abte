@@ -16,7 +16,7 @@
 }
 
 .negrito {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
 }
 
 /* A imagem é cortada pelo raio do contêiner */

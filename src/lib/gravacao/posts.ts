@@ -31,6 +31,9 @@ export type DadosDoPost = {
   // Só quando o formulário pede (imagem inserida no texto, 29/10/2026);
   // ausente, o formato gravado não muda.
   formatoConteudo?: "markdown";
+  // Data de publicação escolhida no painel (14/12/2026). Ausente: não mexe
+  // no que já existe (post novo vale a data de criação).
+  publicadoEm?: Date;
 };
 
 // regerarSlug: só quando alguém pede explicitamente um endereço novo a partir

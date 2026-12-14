@@ -21,7 +21,7 @@ const LIMITE_DO_TITULO = 200;
 type PropsFormularioPost = {
   acao: (anterior: RespostaDoPost, dados: FormData) => Promise<RespostaDoPost>;
   // Sem post: formulário de criação. Com post: edição, com os valores atuais.
-  post?: Pick<Post, "id" | "titulo" | "imagem" | "conteudo" | "categoria" | "tags" | "formatoConteudo">;
+  post?: Pick<Post, "id" | "titulo" | "imagem" | "conteudo" | "categoria" | "tags" | "formatoConteudo"> & { dataDePublicacao?: string };
   // Categorias (a inativa vem com "(inativa)" no nome) e tags fora da lixeira.
   categorias: OpcaoDeTopico[];
   tags: OpcaoDeTopico[];
@@ -191,6 +191,13 @@ export function FormularioPost({ acao, post, capa, categorias, tags, rotuloPubli
             <span className={classes.enderecoAntigo}>{post.imagem}</span>
           </p>
         )}
+      </SecaoDoFormulario>
+
+      <SecaoDoFormulario titulo="Data de publicação" descricao="Define a ordem no blog: os mais recentes aparecem primeiro. Deixe vazio para usar a data de hoje.">
+        <div className={classes.grupo}>
+          <label htmlFor="dataDePublicacao" className={classes.rotulo}>Data de publicação</label>
+          <input type="date" id="dataDePublicacao" name="dataDePublicacao" defaultValue={post?.dataDePublicacao} className={classes.entrada} />
+        </div>
       </SecaoDoFormulario>
 
       <SecaoDoFormulario titulo="Classificação" descricao="Categoria e tags ajudam a filtrar o blog. As duas são opcionais.">
