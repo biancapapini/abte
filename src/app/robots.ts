@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 
-// robots.txt PROVISÓRIO: bloqueia todos os buscadores enquanto o site tiver
-// conteúdo de exemplo (junto com o robots da metadata em app/layout.tsx).
-// REMOVER NO LANÇAMENTO (etapa 9, ver checklist de lançamento no CLAUDE.md):
-// trocar por regras que liberem o site público e bloqueiem só /admin.
+// Site público liberado para os buscadores (14/12/2026). O painel, a conta, o
+// carrinho e os pedidos da loja e a página de revisão visual continuam fora.
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", disallow: "/" },
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/admin", "/componentes", "/loja/conta", "/loja/carrinho", "/loja/entrar", "/loja/cadastro", "/loja/pedido"],
+    },
+    sitemap: "https://www.abteescoliose.com.br/sitemap.xml",
   };
 }
