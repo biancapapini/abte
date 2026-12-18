@@ -15,7 +15,6 @@
   --raio-grande: 20px;
 }
 
-html { scroll-behavior: smooth; }
 ::selection { background: color-mix(in srgb, var(--color-primary) 22%, transparent); }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
