@@ -10,7 +10,7 @@
   --degrade-marca: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 78%, var(--color-placeholder)) 100%);
   --degrade-forte: linear-gradient(150deg, color-mix(in srgb, var(--color-surface-strong) 82%, var(--color-bg)) 0%, var(--color-surface-strong) 100%);
   --degrade-suave: linear-gradient(150deg, color-mix(in srgb, var(--color-surface-soft) 55%, var(--color-bg)) 0%, var(--color-surface-soft) 100%);
-  --sombra-1: 0 1px 2px color-mix(in srgb, var(--color-primary) 8%, transparent), 0 10px 30px color-mix(in srgb, var(--color-primary) 9%, transparent);
+  --sombra-1: 0 1px 2px color-mix(in srgb, var(--color-primary) 14%, transparent), 0 12px 32px color-mix(in srgb, var(--color-primary) 15%, transparent);
   --sombra-2: 0 2px 4px color-mix(in srgb, var(--color-primary) 10%, transparent), 0 22px 50px color-mix(in srgb, var(--color-primary) 18%, transparent);
   --raio-grande: 20px;
 }
@@ -23,7 +23,7 @@ p { text-wrap: pretty; }
 /* Fundo da página: o azul-claro da marca, agora com variação suave e brilhos nas laterais */
 html body {
   --font-weight-regular: 400;
-  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg-alt) 16%, color-mix(in srgb, var(--color-bg-alt) 35%, var(--color-bg)) 34%, var(--color-bg-alt) 52%, color-mix(in srgb, var(--color-bg-alt) 35%, var(--color-bg)) 72%, var(--color-bg-alt) 100%);
+  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg-alt) 16%, color-mix(in srgb, var(--color-bg-alt) 70%, var(--color-bg)) 34%, var(--color-bg-alt) 52%, color-mix(in srgb, var(--color-bg-alt) 70%, var(--color-bg)) 72%, var(--color-bg-alt) 100%);
 }
 html body::before {
   content: "";
@@ -132,9 +132,9 @@ html body [class*="_card"]:is([class*="_a "], [class$="_a"], [class*="_b "], [cl
 }
 /* Missão, Visão e Valores */
 html body [class*="_cardValor"] {
-  background: linear-gradient(150deg, color-mix(in srgb, var(--color-bg) 78%, transparent), color-mix(in srgb, var(--color-surface-soft) 70%, transparent));
-  border: 1px solid color-mix(in srgb, var(--color-bg) 75%, transparent);
-  backdrop-filter: blur(6px);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-surface-soft) 72%, var(--color-bg)) 0%, var(--color-surface-soft) 100%);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent);
+  box-shadow: var(--sombra-1), inset 0 1px 0 color-mix(in srgb, var(--color-bg) 70%, transparent);
 }
 /* Números: mais presença, em degradê */
 html body [class*="_numero"] {
@@ -171,3 +171,54 @@ html body [class*="_revelar"] {
 
 /* Fotos grandes da página inicial acompanham os cantos maiores dos cartões */
 html body :is([class*="_imagemDosMutiroes"], [class*="_imagemDaChamada"], [class*="_moldura"]) { border-radius: var(--raio-grande); }
+
+/* Cartões brancos (produtos, blog): contorno fino para se destacarem do fundo claro */
+html body [class*="_card"] { border: 1px solid color-mix(in srgb, var(--color-primary) 9%, transparent); }
+
+/* Vídeo de Quem Somos em destaque: moldura branca, sombra forte, botão de play grande com pulso e chamada */
+html body [class*="_capaDoVideo"] {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px var(--color-bg), 0 30px 70px color-mix(in srgb, var(--color-primary) 38%, transparent);
+  transition: transform 600ms var(--suave), box-shadow 600ms var(--suave);
+}
+html body [class*="_capaDoVideo"]::after {
+  content: "Assista ao vídeo";
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-24);
+  transform: translateX(-50%);
+  padding: var(--space-8) var(--space-24);
+  border-radius: 999px;
+  background: var(--degrade-marca);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  pointer-events: none;
+}
+html body [class*="_play"] {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--degrade-marca);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 45%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html body [class*="_play"] { animation: pulsoPlay 2.4s ease-out infinite; }
+}
+@keyframes pulsoPlay {
+  0% { box-shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 45%, transparent), 0 0 0 0 color-mix(in srgb, var(--color-bg) 70%, transparent); }
+  70% { box-shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 45%, transparent), 0 0 0 26px transparent; }
+  100% { box-shadow: 0 10px 30px color-mix(in srgb, var(--color-primary) 45%, transparent), 0 0 0 0 transparent; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html body [class*="_capaDoVideo"]:hover { transform: translateY(-6px) scale(1.01); }
+}
+
+/* Números das estatísticas: número e legenda juntos no cartão */
+html body [class*="_card"]:has([class*="_numero"]) { min-height: auto; justify-content: center; gap: var(--space-8); padding: var(--space-24) var(--space-16); }
+html body [class*="_numero"] { flex: 0 0 auto; margin: 0; line-height: 1; }
+html body [class*="_grade"]:has([class*="_numero"]) { grid-template-rows: repeat(2, 1fr); height: 100%; }
