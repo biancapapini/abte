@@ -276,7 +276,7 @@ html body [class*="_rodape"]:is([class*="_rodape "], [class$="_rodape"]) {
 }
 html body [class*="_rodape"] :is(a, p, span, h2, h3, li, div) { color: var(--color-on-primary); }
 html body [class*="_logoFooter"] { filter: brightness(0) invert(1); }
-html body [class*="_rodape"] svg { color: var(--color-on-primary); fill: currentColor; }
+html body [class*="_rodape"] svg { color: var(--color-on-primary); }
 
 /* Estatísticas: número colado na legenda, legenda em minúsculas e ícone em cada caixa */
 html body #mutiroes [class*="_card"]:has([class*="_numero"]) {
@@ -382,3 +382,7 @@ html body #mutiroes { padding-block: var(--space-64); }
   html body #mutiroes [class*="_card"]:has([class*="_numero"]) p:not([class*="_numero"]) { font-size: var(--font-size-text); line-height: 1.3; margin-top: 2px; }
   html body ul[class$="_grade"]:has([class*="_numero"]) { grid-auto-rows: 1fr; }
 }
+
+/* Ritmo vertical da home: mesmo respiro entre as faixas */
+html body :is(#o-que-fazemos, #produtos, #faca-parte) { padding-top: var(--space-96); }
+html body #mutiroes { margin-top: var(--space-96); }
