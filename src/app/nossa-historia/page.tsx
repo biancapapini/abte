@@ -21,15 +21,30 @@ const LINHA_DO_TEMPO: { ano: string; titulo?: string; texto: string }[] = [
   { ano: "2025", titulo: "Um novo capítulo no nosso crescimento", texto: "Diretoria ampliada, entrada oficial de médicos como associados, o perfil do Instagram passa a ser @abte.escoliose e é lançada a Lojinha ABTE, cujo valor arrecadado vai para ações sociais, educativas e assistenciais." },
 ];
 
+const DESTAQUES: { valor: string; legenda: string }[] = [
+  { valor: "2018", legenda: "nasce o projeto Tratando Escoliose" },
+  { valor: "2021", legenda: "é fundada a ABTE" },
+  { valor: "+45", legenda: "pacientes no mutirão de 2024" },
+  { valor: "~500", legenda: "atendimentos no mutirão de 2024" },
+];
+
 export default function PaginaNossaHistoria() {
   return (
     <LayoutPublico header="solida">
       <div className={estilos.secao}>
         <div className={`container pagina-interna ${estilos.container}`}>
           <CabecalhoDePagina titulo="Nossa história" descricao="Crescemos, evoluímos e seguimos lado a lado por cada curva desse caminho." />
+          <ul role="list" {...revelar(estilos.destaques)}>
+            {DESTAQUES.map((item) => (
+              <li key={item.valor} className={estilos.destaque}>
+                <span className={estilos.valor}>{item.valor}</span>
+                <span className={estilos.legenda}>{item.legenda}</span>
+              </li>
+            ))}
+          </ul>
           <ol {...revelar(estilos.linha)}>
-            {LINHA_DO_TEMPO.map((marco) => (
-              <li key={marco.ano} className={estilos.marco}>
+            {LINHA_DO_TEMPO.map((marco, indice) => (
+              <li key={marco.ano} className={`${estilos.marco} ${indice % 2 === 1 ? estilos.direita : ""} ${marco.titulo ? estilos.marcoEspecial : ""}`}>
                 <span className={estilos.ano}>{marco.ano}</span>
                 <div className={estilos.cartao}>
                   {marco.titulo && <h2 className={`tipo-h3 ${estilos.titulo}`}>{marco.titulo}</h2>}
@@ -38,8 +53,12 @@ export default function PaginaNossaHistoria() {
               </li>
             ))}
           </ol>
-          <div className={estilos.acao}>
-            <Botao href="/diretoria">Conheça a diretoria</Botao>
+          <div className={estilos.chamada}>
+            <h2 className={`tipo-h3 ${estilos.chamadaTitulo}`}>Faça parte dessa história</h2>
+            <div className={estilos.acoes}>
+              <Botao href="/diretoria">Conheça a diretoria</Botao>
+              <Botao href="/seja-associado" variante="secundario">Seja associado</Botao>
+            </div>
           </div>
         </div>
       </div>
