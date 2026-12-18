@@ -20,7 +20,7 @@ export type ItemDoMenu = {
 // vai para a home e rola até a seção).
 export const MENU_PRINCIPAL: ItemDoMenu[] = [
   {
-    rotulo: "Quem Somos",
+    rotulo: "A ABTE",
     href: "/#quem-somos",
     submenu: [
       { rotulo: "Quem somos", href: "/#quem-somos" },

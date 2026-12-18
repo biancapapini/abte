@@ -6,11 +6,11 @@ import { MENU_PRINCIPAL, RODAPE_MENU, itemEstaAtivo, linkEstaAtivo } from "../..
 import { ancoraDoLink } from "../../src/lib/site/ancoras.ts";
 import { itensDoMenu, linksDisponiveis } from "../../src/lib/site/configuracoes.ts";
 
-test("menu principal: Quem Somos primeiro, antes de Profissionais", () => {
+test("menu principal: A ABTE primeiro, antes de Profissionais", () => {
   assert.deepEqual(
     MENU_PRINCIPAL.map((item) => [item.rotulo, item.href]),
     [
-      ["Quem Somos", "/#quem-somos"],
+      ["A ABTE", "/#quem-somos"],
       ["Profissionais", "/profissionais"],
       ["Blog", "/blog"],
       ["Artigos", "/artigos"],
