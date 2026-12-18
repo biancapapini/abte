@@ -397,10 +397,10 @@ html body main { padding-bottom: var(--space-96); }
 
 /* Tablet: o banner não precisa ocupar a tela toda; some o vazio entre foto e texto */
 @media (min-width: 768px) and (max-width: 1023px) {
-  html body [class*="_hero"] { height: min(100svh, calc(75vw + 26rem)); min-height: 0; }
+  html body [class*="_hero"] { height: calc(75vw + 30rem); min-height: 0; }
 }
 
 /* Celular: altura limitada pelo conteúdo, sem faixa vazia abaixo do texto */
 @media (max-width: 767px) {
-  html body [class*="_hero"] { height: min(100svh, calc(125vw + 24rem)); min-height: 0; }
+  html body [class*="_hero"] { height: calc(105vw + 30rem); min-height: 0; }
 }
