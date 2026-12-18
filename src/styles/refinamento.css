@@ -346,3 +346,12 @@ html body #mutiroes [class*="_card"]:has([class*="_numero"])::after {
 }
 html body #mutiroes [class*="_numero"] { grid-column: 2; grid-row: 1; align-self: end; text-align: left; }
 html body #mutiroes [class*="_card"]:has([class*="_numero"]) p:not([class*="_numero"]) { grid-column: 2; grid-row: 2; align-self: start; text-align: left; }
+/* Estatísticas: conteúdo alinhado à esquerda e centralizado na vertical */
+html body #mutiroes [class*="_card"]:has([class*="_numero"]) {
+  grid-template-rows: auto auto; align-content: center; justify-items: start; row-gap: 4px;
+}
+html body #mutiroes [class*="_card"]:has([class*="_numero"])::before,
+html body #mutiroes [class*="_card"]:has([class*="_numero"])::after { align-self: center; }
+html body #mutiroes [class*="_card"]:has([class*="_numero"])::after { justify-self: center; }
+html body #mutiroes [class*="_numero"] { justify-self: start; margin: 0; padding: 0; text-indent: 0; line-height: 0.95; }
+html body #mutiroes [class*="_card"]:has([class*="_numero"]) p:not([class*="_numero"]) { justify-self: start; }
