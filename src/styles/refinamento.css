@@ -362,7 +362,7 @@ html body #mutiroes { padding-block: var(--space-64); }
 
 /* Celular: boxes dos números mais compactos para caber duas colunas sem estourar */
 @media (max-width: 767px) {
-  html body #mutiroes { padding-block: var(--space-48); }
+  html body #mutiroes { padding-block: var(--space-32); }
   html body #mutiroes [class*="_card"]:has([class*="_numero"]) {
     grid-template-columns: 1fr; justify-items: center; text-align: center; padding: var(--space-16); row-gap: 2px;
   }
