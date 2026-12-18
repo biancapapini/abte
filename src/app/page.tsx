@@ -117,7 +117,7 @@ export default async function PaginaInicial() {
   const hojeEmRecife = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Recife" });
   return (
     <LayoutPublico header="transparente">
-      {avisoVisivel(configuracaoDoSite.aviso, hojeEmRecife) && <AvisoEmDestaque aviso={configuracaoDoSite.aviso} />}
+      {avisoVisivel(configuracaoDoSite?.aviso, hojeEmRecife) && <AvisoEmDestaque aviso={configuracaoDoSite.aviso} />}
       {/* Único H1 da página, só para leitores de tela, enquanto o banner não
           tiver título visível (pendência de design no CLAUDE.md). */}
       <h1 className="somente-leitor">ABTE, Associação Brasileira de Tratamento da Escoliose</h1>

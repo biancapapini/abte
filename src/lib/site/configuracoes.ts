@@ -105,8 +105,9 @@ function lerAviso(valor: unknown): AvisoEmDestaque {
 }
 
 // O aviso aparece hoje? (ligado, com título ou texto e dentro das datas; "hoje" no formato AAAA-MM-DD, fuso de Recife)
-export function avisoVisivel(aviso: AvisoEmDestaque, hoje: string): boolean {
-  if (!aviso.ativo || !(aviso.titulo || aviso.texto)) return false;
+export function avisoVisivel(aviso: AvisoEmDestaque | null | undefined, hoje: string): aviso is AvisoEmDestaque {
+  // Cache antigo ou documento sem o campo: sem aviso, sem erro.
+  if (!aviso || !aviso.ativo || !(aviso.titulo || aviso.texto)) return false;
   if (aviso.inicio && hoje < aviso.inicio) return false;
   if (aviso.fim && hoje > aviso.fim) return false;
   return true;
