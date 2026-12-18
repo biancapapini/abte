@@ -1,4 +1,5 @@
 .secao {
+  padding-bottom: var(--space-96);
   background: linear-gradient(180deg, var(--color-bg-alt), var(--color-bg) 70%);
 }
 
