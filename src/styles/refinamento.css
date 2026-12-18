@@ -318,10 +318,7 @@ html body footer[class*="_rodape"] [class$="_coluna"] { align-items: center; tex
 html body footer[class*="_rodape"] [class$="_colunas"] { align-items: flex-start; }
 html body footer[class*="_rodape"] [class*="_lista"] { align-items: center; text-align: center; padding: 0; }
 html body footer[class*="_rodape"] [class*="_rede"] { align-self: center; }
-html body footer[class*="_rodape"] [class*="_rede"] [class*="_icone"] {
-  color: var(--color-bg); padding: 6px; width: 36px; height: 36px; border-radius: 50%;
-  background: color-mix(in srgb, var(--color-bg) 18%, transparent);
-}
+html body footer[class*="_rodape"] [class*="_rede"] [class*="_icone"] { color: var(--color-bg); width: var(--space-24); height: var(--space-24); padding: 0; background: none; border-radius: 0;}
 /* Banner: a foto precisa de posição absoluta dentro do slide */
 @media (min-width: 1024px) {
   html body [class*="_hero"] img[class*="_imagem"] { position: absolute; }
