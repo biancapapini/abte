@@ -47,7 +47,7 @@ test("Quem Somos não fica ativo só por estar na home nem em outra página", ()
 
 test("Quem Somos continua no menu e no rodapé com Artigos desligado", () => {
   const configuracao = { artigosAtivo: false } as Parameters<typeof itensDoMenu>[1];
-  assert.equal(itensDoMenu(MENU_PRINCIPAL, configuracao)[0].rotulo, "Quem Somos");
+  assert.equal(itensDoMenu(MENU_PRINCIPAL, configuracao)[0].rotulo, "A ABTE");
   assert.equal(linksDisponiveis(RODAPE_MENU, configuracao)[0].rotulo, "Quem Somos");
   assert.ok(!itensDoMenu(MENU_PRINCIPAL, configuracao).some((item) => item.href === "/artigos"));
 });
