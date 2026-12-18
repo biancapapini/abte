@@ -240,6 +240,10 @@ export default async function PaginaInicial() {
               <VideoVertical endereco={VIDEO_QUEM_SOMOS} titulo="Vídeo da ABTE" fonte={imagensDaHome.video} />
             </div>
           </div>
+          <div {...revelar(estilos.botoesDoQuemSomos)}>
+            <Botao href="/nossa-historia">Conheça nossa história</Botao>
+            <Botao href="/diretoria" variante="secundario">Conheça a diretoria</Botao>
+          </div>
         </section>
 
         {/* 5. Chamada final: caixa flutuante sobre a imagem. Desde 29/10/2026 a

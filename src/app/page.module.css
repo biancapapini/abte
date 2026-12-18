@@ -308,3 +308,12 @@
   outline: none;
   box-shadow: none;
 }
+
+/* Botões depois de Quem Somos: história e diretoria */
+.botoesDoQuemSomos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-16);
+  margin-top: var(--space-32);
+}
