@@ -1,25 +1,173 @@
-/* Refinamento visual (18/12/2026, pedido da ABTE): mais fluidez e acabamento, sem mexer na estrutura aprovada.
-   Só tokens da marca: degradês sutis entre as cores já aprovadas, movimento suave e sem deslocar o layout.
-   Tudo é desligado com "reduzir movimento" (regra global do globals.css). */
+/* Redesign visual (18/12/2026, pedido da ABTE): o site estava "seco e bruto". Esta camada dá profundidade, fluidez e acabamento SEM mexer
+   na estrutura aprovada: mesmas seções, mesma ordem, mesmos textos. Só tokens e cores da marca (azuis aprovados), com degradês, vidro fosco,
+   sombras suaves, cantos mais arredondados e movimento suave.
+
+   É uma camada de sobreposição: os seletores usam [class*="..."] com o prefixo "html body" (mais forte que os módulos de cada componente), então
+   funciona em qualquer ordem de carregamento. Tudo é desligado com "reduzir movimento" (regra global do globals.css). */
 :root {
-  /* Degradês sutis, sempre entre cores já aprovadas da marca */
-  /* Brilho suave no centro; as bordas voltam à cor da página, sem emenda com a seção vizinha */
-  --degrade-claro: radial-gradient(ellipse 90% 70% at 50% 50%, color-mix(in srgb, var(--color-bg-alt) 45%, var(--color-bg)) 0%, var(--color-bg-alt) 100%);
-  --degrade-suave: linear-gradient(135deg, var(--color-surface-soft) 0%, color-mix(in srgb, var(--color-surface-soft) 55%, var(--color-bg)) 100%);
-  --degrade-forte: linear-gradient(135deg, var(--color-surface-strong) 0%, color-mix(in srgb, var(--color-surface-strong) 70%, var(--color-surface-soft)) 100%);
-  --degrade-marca: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 80%, var(--color-placeholder)) 100%);
-  /* Movimento */
   --suave: cubic-bezier(0.22, 1, 0.36, 1);
-  --sombra-flutuante: 0 14px 36px color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --marca-escura: var(--color-primary-hover);
+  --degrade-marca: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 78%, var(--color-placeholder)) 100%);
+  --degrade-forte: linear-gradient(150deg, color-mix(in srgb, var(--color-surface-strong) 82%, var(--color-bg)) 0%, var(--color-surface-strong) 100%);
+  --degrade-suave: linear-gradient(150deg, color-mix(in srgb, var(--color-surface-soft) 55%, var(--color-bg)) 0%, var(--color-surface-soft) 100%);
+  --sombra-1: 0 1px 2px color-mix(in srgb, var(--color-primary) 8%, transparent), 0 10px 30px color-mix(in srgb, var(--color-primary) 9%, transparent);
+  --sombra-2: 0 2px 4px color-mix(in srgb, var(--color-primary) 10%, transparent), 0 22px 50px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  --raio-grande: 20px;
 }
 
 html { scroll-behavior: smooth; }
 ::selection { background: color-mix(in srgb, var(--color-primary) 22%, transparent); }
-img { -webkit-user-drag: none; }
 h1, h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 
-/* Imagens de cards e destaques: zoom lento no hover (só com mouse) */
-@media (hover: hover) and (pointer: fine) {
-  a:hover > img, [class*="card"]:hover img { transition: transform 700ms var(--suave); }
+/* Fundo da página: o azul-claro da marca, agora com variação suave e brilhos nas laterais */
+html body {
+  --font-weight-regular: 400;
+  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg-alt) 16%, color-mix(in srgb, var(--color-bg-alt) 35%, var(--color-bg)) 34%, var(--color-bg-alt) 52%, color-mix(in srgb, var(--color-bg-alt) 35%, var(--color-bg)) 72%, var(--color-bg-alt) 100%);
 }
+html body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 6% 14%, color-mix(in srgb, var(--color-surface-strong) 26%, transparent), transparent 62%),
+    radial-gradient(44vmax 44vmax at 96% 58%, color-mix(in srgb, var(--color-surface-soft) 60%, transparent), transparent 62%);
+}
+html body [class*="_secaoAlt"] { background: transparent; }
+
+/* Títulos: mais presença (peso 600) e acabamento */
+html body :is(h1, h2, h3) { font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; }
+html body [class*="_tituloSecao"] {
+  background: linear-gradient(120deg, var(--color-primary) 35%, var(--color-placeholder));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html body [class*="_tituloSecao"]::after {
+  content: "";
+  display: block;
+  width: 96px;
+  height: 4px;
+  margin: var(--space-16) auto 0;
+  border-radius: 4px;
+  background: var(--degrade-marca);
+}
+html body [class*="_cabecalho"] > h1 {
+  background: linear-gradient(120deg, var(--color-primary) 30%, var(--color-placeholder));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cabeçalho: menu em pílula de vidro e botão de doação em degradê */
+html body [class*="_menuFundoBranco"] {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid color-mix(in srgb, var(--color-bg) 70%, transparent);
+  box-shadow: var(--sombra-1);
+}
+html body [class*="_comFundo"] {
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+/* Botões: pílula com degradê, brilho e elevação */
+html body [class*="_primario"] {
+  border-radius: 999px;
+  background: var(--degrade-marca);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-primary) 28%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-bg) 25%, transparent);
+  transition: transform 350ms var(--suave), box-shadow 350ms var(--suave), filter 350ms var(--suave);
+}
+html body [class*="_secundario"] {
+  border-radius: 999px;
+  transition: transform 350ms var(--suave), box-shadow 350ms var(--suave);
+}
+@media (hover: hover) and (pointer: fine) {
+  html body [class*="_primario"]:hover { transform: translateY(-3px); box-shadow: 0 14px 30px color-mix(in srgb, var(--color-primary) 36%, transparent); filter: brightness(1.08); }
+  html body [class*="_secundario"]:hover { transform: translateY(-3px); box-shadow: var(--sombra-1); }
+}
+html body [class*="_primario"]:active, html body [class*="_secundario"]:active { transform: scale(0.97); }
+
+/* Banner: texto mais forte, zoom lento na foto e uma onda suave na base ligando ao resto da página */
+html body [class*="_tituloDoBanner"] { font-weight: var(--font-weight-semibold); }
+html body [class*="_hero"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  z-index: 3;
+  height: clamp(36px, 6vw, 100px);
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23E0F2F7' d='M0 62C180 18 340 8 520 34s340 60 540 36c160-19 290-52 380-30v60H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+html body [class*="_dotsContainer"], html body [class*="_controles"] { z-index: 6; }
+@media (prefers-reduced-motion: no-preference) {
+  html body [class*="_ativo"] img { animation: zoomLento 16s ease-out both; }
+}
+@keyframes zoomLento { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+/* Cartões: cantos maiores, sombra em camadas e elevação suave */
+html body [class*="_card"] {
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-1);
+  transition: transform 500ms var(--suave), box-shadow 500ms var(--suave);
+}
+@media (hover: hover) and (pointer: fine) {
+  html body [class*="_card"]:hover { transform: translateY(-6px); box-shadow: var(--sombra-2); }
+}
+/* Cartões de público (azul forte e azul suave): degradê, brilho no canto e linha de luz no topo */
+html body [class*="_card"]:is([class*="_a "], [class$="_a"]) { background: var(--degrade-forte); position: relative; }
+html body [class*="_card"]:is([class*="_b "], [class$="_b"]) { background: var(--degrade-suave); position: relative; }
+html body [class*="_card"]:is([class*="_a "], [class$="_a"], [class*="_b "], [class$="_b"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(60% 55% at 92% 0%, color-mix(in srgb, var(--color-bg) 45%, transparent), transparent 70%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-bg) 55%, transparent);
+}
+/* Missão, Visão e Valores */
+html body [class*="_cardValor"] {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--color-bg) 78%, transparent), color-mix(in srgb, var(--color-surface-soft) 70%, transparent));
+  border: 1px solid color-mix(in srgb, var(--color-bg) 75%, transparent);
+  backdrop-filter: blur(6px);
+}
+/* Números: mais presença, em degradê */
+html body [class*="_numero"] {
+  font-weight: var(--font-weight-semibold);
+  background: linear-gradient(135deg, var(--color-primary), var(--marca-escura));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html body [class*="_posicao0"], html body [class*="_posicao3"] { background: var(--degrade-forte); }
+html body [class*="_posicao1"], html body [class*="_posicao2"] { background: linear-gradient(150deg, var(--color-bg), color-mix(in srgb, var(--color-surface-soft) 30%, var(--color-bg))); }
+
+/* Imagens dentro de cartões: zoom lento no hover */
+html body [class*="_imagemContainer"] { overflow: hidden; }
+html body [class*="_imagemContainer"] img { transition: transform 900ms var(--suave); }
+@media (hover: hover) and (pointer: fine) {
+  html body [class*="_card"]:hover [class*="_imagemContainer"] img { transform: scale(1.06); }
+}
+
+/* Rodapé: degradê e topo arredondado */
+html body [class*="_rodape"]:is([class*="_rodape "], [class$="_rodape"]) {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-surface-soft) 55%, var(--color-bg)) 0%, var(--color-surface-soft) 100%);
+  border-radius: 28px;
+  box-shadow: var(--sombra-1);
+}
+
+/* Entrada ao rolar: mais longa, com deslocamento maior e curva suave */
+html body [class*="_revelar"] {
+  --revelar-duracao: 900ms;
+  --revelar-distancia: 40px;
+  --revelar-passo: 130ms;
+  --revelar-curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fotos grandes da página inicial acompanham os cantos maiores dos cartões */
+html body :is([class*="_imagemDosMutiroes"], [class*="_imagemDaChamada"], [class*="_moldura"]) { border-radius: var(--raio-grande); }

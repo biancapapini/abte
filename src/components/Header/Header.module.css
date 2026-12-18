@@ -131,9 +131,3 @@
     display: none;
   }
 }
-
-/* Refinamento (18/12/2026): header com vidro fosco depois de rolar */
-.comFundo {
-  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
-  backdrop-filter: saturate(140%) blur(12px);
-}

@@ -55,7 +55,3 @@
   font-size: var(--font-size-h1);
   font-weight: var(--font-weight-bold);
 }
-
-/* Refinamento (18/12/2026): degradês sutis no xadrez, sem mudar as cores aprovadas */
-.posicao0, .posicao3 { background-image: var(--degrade-forte); }
-.posicao1, .posicao2 { background-image: linear-gradient(135deg, var(--color-bg), color-mix(in srgb, var(--color-bg-alt) 70%, var(--color-bg))); }

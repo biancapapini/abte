@@ -90,9 +90,3 @@
     font-size: var(--font-size-text-lg);
   }
 }
-
-@media (hover: hover) and (pointer: fine) {
-  .card:hover .imagemContainer img { transform: scale(1.05); }
-}
-.imagemContainer { overflow: hidden; }
-.imagemContainer img { transition: transform 700ms var(--suave); }

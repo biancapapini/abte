@@ -308,24 +308,3 @@
   outline: none;
   box-shadow: none;
 }
-
-/* Refinamento (18/12/2026): seções com degradê sutil e cards de valores com mais acabamento */
-.secaoAlt { background-image: var(--degrade-claro); }
-.cardValor { background-image: var(--degrade-suave); }
-.imagemDosMutiroes, .imagemDaChamada { transition: transform 900ms var(--suave); }
-
-/* Título de seção com um fio de degradê embaixo, como acabamento (18/12/2026) */
-.tituloSecao::after {
-  content: "";
-  display: block;
-  width: calc(var(--space-64) + var(--space-32));
-  height: 3px;
-  margin-top: var(--space-16);
-  border-radius: 3px;
-  background: var(--degrade-marca);
-}
-.centralizado .tituloSecao::after,
-.colunaCentralizada .tituloSecao::after,
-.blocoCentralizado .tituloSecao::after {
-  margin-inline: auto;
-}

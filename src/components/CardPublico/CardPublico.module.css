@@ -66,7 +66,3 @@
   max-width: calc(var(--content-max) / 2);
   font-weight: var(--font-weight-light);
 }
-
-/* Refinamento (18/12/2026): degradês sutis nas duas cores do card */
-.a { background-image: var(--degrade-forte); }
-.b { background-image: var(--degrade-suave); }
