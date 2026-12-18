@@ -404,3 +404,14 @@ html body main { padding-bottom: var(--space-96); }
 @media (max-width: 767px) {
   html body [class*="_hero"] { height: calc(105vw + 30rem); min-height: 0; }
 }
+
+/* "Juntos transformamos...": título e subtítulo empilhados e centralizados em todas as larguras */
+html body #o-que-fazemos > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-16);
+  text-align: center;
+}
+html body #o-que-fazemos > div:first-child > h2 { max-width: calc(var(--content-max) * 0.7); }
+html body #o-que-fazemos > div:first-child > p { margin: 0; max-width: calc(var(--content-max) / 2); font-size: var(--font-size-text-xl); line-height: 1.35; }
