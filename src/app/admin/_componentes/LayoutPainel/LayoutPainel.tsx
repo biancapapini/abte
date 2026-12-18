@@ -55,7 +55,7 @@ const SECOES: SecaoDoPainel[] = [
       { href: "/admin/paginas", rotulo: "Páginas", icone: IconePaginas, soAdministrador: true },
     ],
   },
-  { titulo: "Pessoas", itens: [{ href: "/admin/profissionais", rotulo: "Profissionais", icone: IconePessoas }] },
+  { titulo: "Pessoas", itens: [{ href: "/admin/profissionais", rotulo: "Profissionais", icone: IconePessoas }, { href: "/admin/diretoria", rotulo: "Diretoria", icone: IconePessoas }] },
   {
     titulo: "Loja",
     itens: [
