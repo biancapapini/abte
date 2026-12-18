@@ -23,9 +23,10 @@ p { text-wrap: pretty; }
 /* Fundo da página: o azul-claro da marca, agora com variação suave e brilhos nas laterais */
 html body {
   --font-weight-regular: 400;
-  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg-alt) 16%, color-mix(in srgb, var(--color-bg-alt) 70%, var(--color-bg)) 34%, var(--color-bg-alt) 52%, color-mix(in srgb, var(--color-bg-alt) 70%, var(--color-bg)) 72%, var(--color-bg-alt) 100%);
+  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg-alt) 30%, color-mix(in srgb, var(--color-bg-alt) 70%, var(--color-bg)) 44%, var(--color-bg-alt) 52%, color-mix(in srgb, var(--color-bg-alt) 70%, var(--color-bg)) 72%, var(--color-bg-alt) 100%);
 }
 html body::before {
+  display: none;
   content: "";
   position: fixed;
   inset: 0;
@@ -383,3 +384,7 @@ html body #mutiroes { padding-block: var(--space-64); }
 /* Ritmo vertical da home: mesmo respiro entre as faixas */
 html body :is(#o-que-fazemos, #produtos, #faca-parte) { padding-top: var(--space-96); }
 html body #mutiroes { margin-top: var(--space-96); }
+
+/* Respiro uniforme: seção Quem Somos e fim da página iguais às demais */
+html body section:has(#quem-somos) { padding-top: var(--space-96); }
+html body main { padding-bottom: var(--space-96); }
