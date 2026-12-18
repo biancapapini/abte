@@ -20,6 +20,8 @@ import { ImagemDaMidia } from "@/components/ImagemDaMidia/ImagemDaMidia";
 import { lerImagensDaHome } from "@/lib/dados/home";
 import { imagemDoEspaco, midiasDaHome, slidesDaHome } from "@/lib/site/home";
 import { lerConfiguracaoDoSiteEmCache } from "@/lib/dados/site";
+import { AvisoEmDestaque } from "@/components/AvisoEmDestaque/AvisoEmDestaque";
+import { avisoVisivel } from "@/lib/site/configuracoes";
 import type { ProdutoDoCard } from "@/components/CardProduto/CardProduto";
 import estilos from "./page.module.css";
 
@@ -111,9 +113,11 @@ async function lerImagensEditadas() {
 }
 
 export default async function PaginaInicial() {
-  const [produtosEmDestaque, imagensDaHome] = await Promise.all([lerProdutosEmDestaque(), lerImagensEditadas()]);
+  const [produtosEmDestaque, imagensDaHome, configuracaoDoSite] = await Promise.all([lerProdutosEmDestaque(), lerImagensEditadas(), lerConfiguracaoDoSiteEmCache()]);
+  const hojeEmRecife = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Recife" });
   return (
     <LayoutPublico header="transparente">
+      {avisoVisivel(configuracaoDoSite.aviso, hojeEmRecife) && <AvisoEmDestaque aviso={configuracaoDoSite.aviso} />}
       {/* Único H1 da página, só para leitores de tela, enquanto o banner não
           tiver título visível (pendência de design no CLAUDE.md). */}
       <h1 className="somente-leitor">ABTE, Associação Brasileira de Tratamento da Escoliose</h1>

@@ -1,0 +1,24 @@
+/* Refinamento visual (18/12/2026, pedido da ABTE): mais fluidez e acabamento, sem mexer na estrutura aprovada.
+   Só tokens da marca: degradês sutis entre as cores já aprovadas, movimento suave e sem deslocar o layout.
+   Tudo é desligado com "reduzir movimento" (regra global do globals.css). */
+:root {
+  /* Degradês sutis, sempre entre cores já aprovadas da marca */
+  --degrade-claro: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+  --degrade-suave: linear-gradient(135deg, var(--color-surface-soft) 0%, color-mix(in srgb, var(--color-surface-soft) 55%, var(--color-bg)) 100%);
+  --degrade-forte: linear-gradient(135deg, var(--color-surface-strong) 0%, color-mix(in srgb, var(--color-surface-strong) 70%, var(--color-surface-soft)) 100%);
+  --degrade-marca: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 80%, var(--color-placeholder)) 100%);
+  /* Movimento */
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --sombra-flutuante: 0 14px 36px color-mix(in srgb, var(--color-primary) 16%, transparent);
+}
+
+html { scroll-behavior: smooth; }
+::selection { background: color-mix(in srgb, var(--color-primary) 22%, transparent); }
+img { -webkit-user-drag: none; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Imagens de cards e destaques: zoom lento no hover (só com mouse) */
+@media (hover: hover) and (pointer: fine) {
+  a:hover > img, [class*="card"]:hover img { transition: transform 700ms var(--suave); }
+}

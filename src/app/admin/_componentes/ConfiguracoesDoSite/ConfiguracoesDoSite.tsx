@@ -2,9 +2,13 @@
 
 import { startTransition, useActionState, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { CaixaDoPainel } from "@/app/admin/_componentes/CaixaDoPainel/CaixaDoPainel";
-import { salvarDoacoesPorPix, salvarExibicaoDosArtigos } from "@/app/admin/acoes-configuracoes";
+import { salvarAvisoEmDestaque, salvarDoacoesPorPix, salvarExibicaoDosArtigos } from "@/app/admin/acoes-configuracoes";
 import {
   LIMITE_DA_ORIENTACAO,
+  LIMITE_DO_BOTAO_DO_AVISO,
+  LIMITE_DO_TEXTO_DO_AVISO,
+  LIMITE_DO_TITULO_DO_AVISO,
+  type AvisoEmDestaque,
   LIMITE_DO_FAVORECIDO,
   ROTULOS_DOS_TIPOS_DE_CHAVE,
   TIPOS_DE_CHAVE_PIX,
@@ -217,7 +221,61 @@ function CaixaDoPix({ inicial }: { inicial: ChavePix | null }) {
   );
 }
 
-export type ConfiguracoesDoSiteNaTela = { artigosAtivo: boolean; pix: ChavePix | null };
+// Caixa "Aviso em destaque": pop-up da página inicial para campanhas, palestras e eventos.
+// Liga, desliga e define datas sem depender de desenvolvedor.
+function CaixaDoAviso({ inicial }: { inicial: AvisoEmDestaque }) {
+  const id = useId();
+  const [resposta, salvar, salvando] = useActionState(salvarAvisoEmDestaque, null);
+  const [ativo, setAtivo] = useState(inicial.ativo);
+  const resultadoRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (resposta) resultadoRef.current?.focus();
+  }, [resposta]);
+  return (
+    <section className={estilos.caixa} aria-labelledby={`${id}-titulo`}>
+      <h2 id={`${id}-titulo`} className="tipo-texto-lg">Aviso em destaque (pop-up da página inicial)</h2>
+      <p className={estilos.ajuda}>Use em campanhas, palestras e eventos. Preencha, ligue e salve. Para retirar, desligue e salve: o texto fica guardado para a próxima vez. As datas são opcionais: com elas, o aviso liga e desliga sozinho.</p>
+      <form action={salvar} className={estilos.formulario}>
+        <input type="hidden" name="ativo" value={ativo ? "sim" : "nao"} />
+        <Interruptor id={`${id}-ativo`} rotulo="Mostrar o aviso na página inicial" ligado={ativo} aoMudar={setAtivo} />
+        <div className={estilos.grupo}>
+          <label htmlFor={`${id}-t`} className={estilos.rotulo}>Título</label>
+          <input id={`${id}-t`} name="titulo" type="text" defaultValue={inicial.titulo} maxLength={LIMITE_DO_TITULO_DO_AVISO} className={estilos.entrada} autoComplete="off" />
+        </div>
+        <div className={estilos.grupo}>
+          <label htmlFor={`${id}-x`} className={estilos.rotulo}>Texto</label>
+          <textarea id={`${id}-x`} name="texto" defaultValue={inicial.texto} maxLength={LIMITE_DO_TEXTO_DO_AVISO} rows={3} className={estilos.entrada} />
+        </div>
+        <div className={estilos.grupo}>
+          <label htmlFor={`${id}-b`} className={estilos.rotulo}>Texto do botão (opcional)</label>
+          <input id={`${id}-b`} name="botaoTexto" type="text" defaultValue={inicial.botaoTexto} maxLength={LIMITE_DO_BOTAO_DO_AVISO} className={estilos.entrada} autoComplete="off" placeholder="Ex.: Quero participar" />
+        </div>
+        <div className={estilos.grupo}>
+          <label htmlFor={`${id}-l`} className={estilos.rotulo}>Link do botão (opcional)</label>
+          <input id={`${id}-l`} name="botaoLink" type="text" defaultValue={inicial.botaoLink} maxLength={500} className={estilos.entrada} autoComplete="off" spellCheck={false} placeholder="https://... ou /blog" />
+        </div>
+        <div className={estilos.grupo}>
+          <label htmlFor={`${id}-i`} className={estilos.rotulo}>Aparecer a partir de (opcional)</label>
+          <input id={`${id}-i`} name="inicio" type="date" defaultValue={inicial.inicio} className={estilos.entrada} />
+        </div>
+        <div className={estilos.grupo}>
+          <label htmlFor={`${id}-f`} className={estilos.rotulo}>Aparecer até (opcional)</label>
+          <input id={`${id}-f`} name="fim" type="date" defaultValue={inicial.fim} className={estilos.entrada} />
+        </div>
+        <div tabIndex={-1} ref={resultadoRef} aria-live="polite">
+          {resposta && <Mensagem tipo={resposta.ok ? "sucesso" : "erro"}>{resposta.mensagem}</Mensagem>}
+        </div>
+        <div className={estilos.botoes}>
+          <Botao type="submit" disabled={salvando}>
+            {salvando ? "Salvando..." : "Salvar aviso"}
+          </Botao>
+        </div>
+      </form>
+    </section>
+  );
+}
+
+export type ConfiguracoesDoSiteNaTela = { artigosAtivo: boolean; pix: ChavePix | null; aviso: AvisoEmDestaque };
 
 // Formulário único das configurações do site (30/10/2026): as caixas "Menu e
 // rodapé" e "Doações por Pix". Só administrador ("configuracoes.editar").
@@ -225,6 +283,7 @@ export function FormularioDasConfiguracoes({ configuracoes }: { configuracoes: C
   return (
     <div className={estilos.pagina}>
       <CaixaDosArtigos inicial={configuracoes.artigosAtivo} />
+      <CaixaDoAviso inicial={configuracoes.aviso} />
       <CaixaDoPix inicial={configuracoes.pix} />
     </div>
   );

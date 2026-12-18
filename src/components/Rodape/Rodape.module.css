@@ -144,3 +144,6 @@
 .link {
   transition: color var(--rodape-transicao);
 }
+
+/* Refinamento (18/12/2026): rodapé com degradê sutil */
+.rodape { background-image: var(--degrade-suave); }

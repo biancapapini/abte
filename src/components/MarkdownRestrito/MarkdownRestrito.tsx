@@ -14,13 +14,25 @@ type Props = {
   imagens: Map<string, ImagemNaTela>;
   // Largura ocupada pelas imagens na tela (atributo sizes).
   sizes: string;
+  // Nome do autor do post: uma imagem com esse nome no texto é a foto dele e sai pequena e redonda.
+  autorNome?: string;
 };
+
+// Posts antigos trazem a foto do profissional como imagem solta no fim do texto, em tamanho grande.
+// Reconhece pelo nome do autor ou, perto do fim, por foto em pé com um nome de pessoa como texto alternativo.
+function ehFotoDeAutor(bloco: Extract<Bloco, { tipo: "imagem" }>, indice: number, total: number, imagem: ImagemNaTela, autorNome?: string): boolean {
+  const alt = bloco.alt.trim().toLowerCase();
+  if (autorNome && alt === autorNome.trim().toLowerCase()) return true;
+  if (indice < total - 6 || imagem.altura <= imagem.largura * 1.1) return false;
+  const palavras = bloco.alt.trim().split(/\s+/);
+  return palavras.length >= 2 && palavras.length <= 6 && /^[\p{L}.'’ -]{3,60}$/u.test(bloco.alt.trim()) && palavras.filter((p) => /^\p{Lu}/u.test(p)).length >= 2;
+}
 
 // Conteúdo em Markdown restrito (decisão 1), montado só com elementos React:
 // nada de HTML vindo do conteúdo. O H1 é o título da página; os títulos do
 // conteúdo começam no H2, e um ### antes de qualquer ## vira H2, para a
 // hierarquia não pular nível.
-export function MarkdownRestrito({ blocos, imagens, sizes }: Props) {
+export function MarkdownRestrito({ blocos, imagens, sizes, autorNome }: Props) {
   let temH2 = false;
   return blocos.map((bloco, i) => {
     if (bloco.tipo === "titulo") {
@@ -52,8 +64,16 @@ export function MarkdownRestrito({ blocos, imagens, sizes }: Props) {
     if (bloco.tipo === "imagem") {
       const imagem = imagens.get(bloco.midia);
       if (!imagem) return null;
+      const fotoDeAutor = ehFotoDeAutor(bloco, i, blocos.length, imagem, autorNome);
+      if (fotoDeAutor) {
+        return (
+          <div key={i} className={estilos.fotoDeAutor}>
+            <ImagemDaMidia variantes={imagem.variantes} alt={imagem.alt} largura={imagem.largura} altura={imagem.altura} sizes="96px" className={estilos.imagemDeAutor} />
+          </div>
+        );
+      }
       return (
-        <div key={i} className={estilos.moldura}>
+        <div key={i} className={`${estilos.moldura} ${bloco.tamanho ? estilos[bloco.tamanho] : ""}`}>
           <ImagemDaMidia variantes={imagem.variantes} alt={imagem.alt} largura={imagem.largura} altura={imagem.altura} sizes={sizes} className={estilos.imagem} />
         </div>
       );

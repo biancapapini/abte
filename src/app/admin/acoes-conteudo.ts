@@ -56,6 +56,7 @@ function lerDadosDoPost(dados: FormData, capaMidiaId: string | null, autorMidiaI
     ...(dados.get("formatoConteudo") === "markdown" ? { formatoConteudo: "markdown" as const } : {}),
     ...lerDataDePublicacao(dados),
     autorNome: lerTextoDoFormulario(dados, "autorNome", { rotulo: "Autor", limite: 100 }).trim(),
+    autorBio: lerTextoDoFormulario(dados, "autorBio", { rotulo: "Mini currículo do autor", limite: 600 }).trim(),
     autorMidiaId,
   };
 }

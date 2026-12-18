@@ -21,7 +21,7 @@ const LIMITE_DO_TITULO = 200;
 type PropsFormularioPost = {
   acao: (anterior: RespostaDoPost, dados: FormData) => Promise<RespostaDoPost>;
   // Sem post: formulário de criação. Com post: edição, com os valores atuais.
-  post?: Pick<Post, "id" | "titulo" | "imagem" | "conteudo" | "categoria" | "tags" | "formatoConteudo"> & { dataDePublicacao?: string; autorNome?: string };
+  post?: Pick<Post, "id" | "titulo" | "imagem" | "conteudo" | "categoria" | "tags" | "formatoConteudo"> & { dataDePublicacao?: string; autorNome?: string; autorBio?: string };
   // Categorias (a inativa vem com "(inativa)" no nome) e tags fora da lixeira.
   categorias: OpcaoDeTopico[];
   tags: OpcaoDeTopico[];
@@ -89,6 +89,26 @@ export function FormularioPost({ acao, post, capa, fotoDoAutor = null, categoria
     campo.focus();
   }
 
+  // Tamanho da imagem: reescreve a linha de imagem onde está o cursor.
+  function tamanhoDaImagem(tamanho: "pequena" | "media" | "grande") {
+    const campo = conteudoRef.current;
+    if (!campo) return;
+    const ponto = campo.selectionStart;
+    const inicio = campo.value.lastIndexOf("\n", ponto - 1) + 1;
+    const fimDaLinha = campo.value.indexOf("\n", ponto);
+    const fim = fimDaLinha === -1 ? campo.value.length : fimDaLinha;
+    const linha = campo.value.slice(inicio, fim);
+    const achou = linha.match(/^(!\[.*\]\(midia:[A-Za-z0-9:._~-]+)(?: "[a-z]+")?\)$/);
+    if (!achou) {
+      setAnuncioDoTexto("Clique dentro da linha da imagem (a que começa com ![) e escolha o tamanho.");
+      return;
+    }
+    campo.setRangeText(`${achou[1]}${tamanho === "grande" ? "" : ` "${tamanho}"`})`, inicio, fim, "end");
+    setAnuncioDoTexto(`Imagem em tamanho ${tamanho === "media" ? "médio" : tamanho}.`);
+    setAlterado(true);
+    campo.focus();
+  }
+
   useEffect(() => {
     if (resposta) resumoRef.current?.focus();
   }, [resposta]);
@@ -138,7 +158,7 @@ export function FormularioPost({ acao, post, capa, fotoDoAutor = null, categoria
           </label>
           <input type="hidden" name="formatoConteudo" value="markdown" />
           <p id="conteudo-ajuda" className={classes.ajuda}>
-            Parágrafos separados por uma linha em branco. Selecione um trecho e use os botões abaixo para negrito, itálico e subtítulo (ou escreva **negrito**, *itálico* e ## subtítulo). Listas começam com - e as imagens entram pelo botão &ldquo;Inserir imagem no texto&rdquo;.
+            Parágrafos separados por uma linha em branco. Selecione um trecho e use os botões abaixo para negrito, itálico e subtítulo (ou escreva **negrito**, *itálico* e ## subtítulo). Listas começam com - e as imagens entram pelo botão &ldquo;Inserir imagem no texto&rdquo;, no ponto onde o cursor está (no meio ou no fim do texto). Para mudar o tamanho, clique na linha da imagem (a que começa com ![) e use os botões de tamanho.
           </p>
           <textarea ref={conteudoRef} id="conteudo" name="conteudo" defaultValue={post?.conteudo} rows={15} className={classes.areaDeTexto} required aria-describedby="conteudo-ajuda" />
           <div className={classes.botoes}>
@@ -154,6 +174,9 @@ export function FormularioPost({ acao, post, capa, fotoDoAutor = null, categoria
             <Botao type="button" variante="secundario" onClick={() => setInserindo(!inserindo)} aria-expanded={inserindo} aria-controls="inserir-imagem-no-texto">
               {inserindo ? "Fechar envio de imagem" : "Inserir imagem no texto"}
             </Botao>
+            <Botao type="button" variante="secundario" onClick={() => tamanhoDaImagem("pequena")} aria-label="Imagem pequena: clique antes na linha da imagem">Imagem pequena</Botao>
+            <Botao type="button" variante="secundario" onClick={() => tamanhoDaImagem("media")} aria-label="Imagem média: clique antes na linha da imagem">Imagem média</Botao>
+            <Botao type="button" variante="secundario" onClick={() => tamanhoDaImagem("grande")} aria-label="Imagem grande: clique antes na linha da imagem">Imagem grande</Botao>
           </div>
           {inserindo && (
             <div id="inserir-imagem-no-texto">
@@ -209,6 +232,11 @@ export function FormularioPost({ acao, post, capa, fotoDoAutor = null, categoria
           erro={resposta?.erros?.autorMidiaId}
           aoMudar={() => setAlterado(true)}
         />
+        <div className={classes.grupo}>
+          <label htmlFor="autorBio" className={classes.rotulo}>Mini currículo do autor (opcional)</label>
+          <textarea id="autorBio" name="autorBio" defaultValue={post?.autorBio} maxLength={600} rows={3} className={classes.areaDeTexto} onChange={() => setAlterado(true)} aria-describedby="autorBio-ajuda" />
+          <p id="autorBio-ajuda" className={classes.ajuda}>Formação e atuação em poucas linhas. Aparece no fim do artigo, depois das referências, com o nome e a foto pequena.</p>
+        </div>
       </SecaoDoFormulario>
 
       <SecaoDoFormulario titulo="Data de publicação" descricao="Define a ordem no blog: os mais recentes aparecem primeiro. Deixe vazio para usar a data de hoje.">

@@ -11,13 +11,13 @@
    muda de tamanho nem empurra o resto da página. */
 .revelar {
   /* Duração da entrada (600ms até 08/11/2026) */
-  --revelar-duracao: 400ms;
+  --revelar-duracao: 750ms;
   /* Distância que o bloco sobe: meio passo de espaçamento (era --space-16) */
-  --revelar-distancia: var(--space-8);
+  --revelar-distancia: var(--space-24);
   /* Intervalo entre blocos em sequência (data-ordem 1 a 3, no máximo 3) */
-  --revelar-passo: 80ms;
+  --revelar-passo: 110ms;
   /* Curva: começa rápido e assenta devagar */
-  --revelar-curva: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --revelar-curva: cubic-bezier(0.22, 1, 0.36, 1);
   --revelar-ordem: 0;
 }
 

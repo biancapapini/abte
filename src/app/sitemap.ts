@@ -8,7 +8,7 @@ const SITE = "https://www.abteescoliose.com.br";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const fixas = ["", "/profissionais", "/blog", "/loja", "/contato", "/doe", "/seja-associado", "/diretoria"].map((caminho) => ({
+  const fixas = ["", "/profissionais", "/blog", "/loja", "/contato", "/doe", "/seja-associado", "/diretoria", "/nossa-historia"].map((caminho) => ({
     url: `${SITE}${caminho}`,
   }));
   try {

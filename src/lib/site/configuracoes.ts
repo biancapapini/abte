@@ -5,6 +5,7 @@
 // padrão, que é o comportamento de antes (Artigos no site).
 import type { ItemDoMenu, LinkDeNavegacao } from "../../config/navegacao.ts";
 import { ehEmailValido } from "../validacao.ts";
+import { enderecoPermitido } from "../markdownRestrito.ts";
 
 export const COLECAO_DE_CONFIGURACOES = "configuracoes";
 export const DOCUMENTO_DO_SITE = "site";
@@ -28,9 +29,19 @@ export type ConfiguracaoDoSite = {
   artigosAtivo: boolean;
   // Pix da página /doe; null: a página mostra o texto provisório de antes.
   pix: ChavePix | null;
+  // Pop-up de campanha da página inicial.
+  aviso: AvisoEmDestaque;
 };
 
-export const CONFIGURACAO_PADRAO_DO_SITE: ConfiguracaoDoSite = { artigosAtivo: true, pix: null };
+// Aviso em destaque (pop-up da página inicial, 18/12/2026): campanhas, palestras e eventos, ligado e desligado pelo
+// painel, com datas opcionais de início e fim. Sem aviso (ou desligado), a home não mostra nada.
+export const LIMITE_DO_TITULO_DO_AVISO = 80;
+export const LIMITE_DO_TEXTO_DO_AVISO = 400;
+export const LIMITE_DO_BOTAO_DO_AVISO = 30;
+export type AvisoEmDestaque = { ativo: boolean; titulo: string; texto: string; botaoTexto: string; botaoLink: string; inicio: string; fim: string };
+export const AVISO_VAZIO: AvisoEmDestaque = { ativo: false, titulo: "", texto: "", botaoTexto: "", botaoLink: "", inicio: "", fim: "" };
+
+export const CONFIGURACAO_PADRAO_DO_SITE: ConfiguracaoDoSite = { artigosAtivo: true, pix: null, aviso: AVISO_VAZIO };
 
 function ehTipoDeChavePix(valor: unknown): valor is TipoDeChavePix {
   return typeof valor === "string" && (TIPOS_DE_CHAVE_PIX as readonly string[]).includes(valor);
@@ -77,10 +88,54 @@ function lerPix(valor: unknown): ChavePix | null {
   return { tipo: campos.tipo, chave: chave.chave, favorecido: texto(campos.favorecido, LIMITE_DO_FAVORECIDO), orientacao: texto(campos.orientacao, LIMITE_DA_ORIENTACAO) };
 }
 
+const DATA = /^\d{4}-\d{2}-\d{2}$/;
+function lerAviso(valor: unknown): AvisoEmDestaque {
+  if (!valor || typeof valor !== "object") return AVISO_VAZIO;
+  const c = valor as Record<string, unknown>;
+  const link = typeof c.botaoLink === "string" ? enderecoPermitido(c.botaoLink.trim()) : null;
+  return {
+    ativo: c.ativo === true,
+    titulo: texto(c.titulo, LIMITE_DO_TITULO_DO_AVISO),
+    texto: texto(c.texto, LIMITE_DO_TEXTO_DO_AVISO),
+    botaoTexto: texto(c.botaoTexto, LIMITE_DO_BOTAO_DO_AVISO),
+    botaoLink: link ?? "",
+    inicio: typeof c.inicio === "string" && DATA.test(c.inicio) ? c.inicio : "",
+    fim: typeof c.fim === "string" && DATA.test(c.fim) ? c.fim : "",
+  };
+}
+
+// O aviso aparece hoje? (ligado, com título ou texto e dentro das datas; "hoje" no formato AAAA-MM-DD, fuso de Recife)
+export function avisoVisivel(aviso: AvisoEmDestaque, hoje: string): boolean {
+  if (!aviso.ativo || !(aviso.titulo || aviso.texto)) return false;
+  if (aviso.inicio && hoje < aviso.inicio) return false;
+  if (aviso.fim && hoje > aviso.fim) return false;
+  return true;
+}
+
+// Formulário da caixa "Aviso em destaque". Título ou texto obrigatório quando ligado; botão e link andam juntos.
+export function lerAvisoDoFormulario(c: Record<string, unknown>): { ok: true; aviso: AvisoEmDestaque } | { ok: false; mensagem: string } {
+  const t = (k: string, limite: number) => (typeof c[k] === "string" ? (c[k] as string).trim().replace(/[ \t]+/g, " ") : "").slice(0, limite + 1);
+  const titulo = t("titulo", LIMITE_DO_TITULO_DO_AVISO), corpo = t("texto", LIMITE_DO_TEXTO_DO_AVISO), botaoTexto = t("botaoTexto", LIMITE_DO_BOTAO_DO_AVISO);
+  const linkBruto = typeof c.botaoLink === "string" ? c.botaoLink.trim() : "";
+  const inicio = typeof c.inicio === "string" ? c.inicio.trim() : "", fim = typeof c.fim === "string" ? c.fim.trim() : "";
+  const ativo = c.ativo === "sim";
+  if (titulo.length > LIMITE_DO_TITULO_DO_AVISO) return { ok: false, mensagem: `O título aceita no máximo ${LIMITE_DO_TITULO_DO_AVISO} caracteres.` };
+  if (corpo.length > LIMITE_DO_TEXTO_DO_AVISO) return { ok: false, mensagem: `O texto aceita no máximo ${LIMITE_DO_TEXTO_DO_AVISO} caracteres.` };
+  if (botaoTexto.length > LIMITE_DO_BOTAO_DO_AVISO) return { ok: false, mensagem: `O texto do botão aceita no máximo ${LIMITE_DO_BOTAO_DO_AVISO} caracteres.` };
+  const botaoLink = linkBruto ? enderecoPermitido(linkBruto) : "";
+  if (linkBruto && !botaoLink) return { ok: false, mensagem: "O link do botão precisa começar com https:// ou ser um caminho do site, como /blog." };
+  if (botaoTexto && !botaoLink) return { ok: false, mensagem: "Informe o link do botão ou deixe o texto do botão vazio." };
+  if (botaoLink && !botaoTexto) return { ok: false, mensagem: "Informe o texto do botão ou deixe o link vazio." };
+  if ((inicio && !DATA.test(inicio)) || (fim && !DATA.test(fim))) return { ok: false, mensagem: "Use datas válidas, no formato do calendário." };
+  if (inicio && fim && fim < inicio) return { ok: false, mensagem: "A data de fim precisa ser igual ou depois da data de início." };
+  if (ativo && !titulo && !corpo) return { ok: false, mensagem: "Para ligar o aviso, escreva um título ou um texto." };
+  return { ok: true, aviso: { ativo, titulo, texto: corpo, botaoTexto, botaoLink: botaoLink ?? "", inicio, fim } };
+}
+
 // Leitura tolerante: o que não tiver a forma esperada vale o padrão.
 export function lerConfiguracaoDoSite(dados: unknown): ConfiguracaoDoSite {
   const campos = dados && typeof dados === "object" ? (dados as Record<string, unknown>) : {};
-  return { artigosAtivo: campos.artigosAtivo !== false, pix: lerPix(campos.pix) };
+  return { artigosAtivo: campos.artigosAtivo !== false, pix: lerPix(campos.pix), aviso: lerAviso(campos.aviso) };
 }
 
 // Formulário da caixa "Doações por Pix". Chave vazia: sem Pix (a página

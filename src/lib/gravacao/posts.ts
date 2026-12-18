@@ -36,6 +36,7 @@ export type DadosDoPost = {
   publicadoEm?: Date;
   // Autor (14/12/2026): nome e foto da biblioteca. Ausentes: não mexe no que existe.
   autorNome?: string;
+  autorBio?: string;
   autorMidiaId?: string | null;
 };
 

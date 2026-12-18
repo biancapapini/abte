@@ -129,12 +129,28 @@ export default async function PaginaPost({ params }: { params: Promise<{ slug: s
 
             {blocos ? (
               <div className={`tipo-texto texto-corrido ${estilos.conteudo}`}>
-                <MarkdownRestrito blocos={blocos} imagens={imagens} sizes={LARGURA_DAS_IMAGENS} />
+                <MarkdownRestrito blocos={blocos} imagens={imagens} sizes={LARGURA_DAS_IMAGENS} autorNome={post.autorNome} />
               </div>
             ) : (
               <div className={`tipo-texto ${estilos.conteudo} ${estilos.textoCorrido}`}>
                 {post.conteudo}
               </div>
+            )}
+
+            {(post.autorNome || post.autorBio) && (
+              <aside className={estilos.sobreOAutor} aria-label="Sobre o autor">
+                {post.autorMidiaId && imagens.get(post.autorMidiaId) ? (
+                  <span className={estilos.fotoDoAutorFim}>
+                    <ImagemDaMidia variantes={imagens.get(post.autorMidiaId)!.variantes} alt="" largura={imagens.get(post.autorMidiaId)!.largura} altura={imagens.get(post.autorMidiaId)!.altura} sizes="80px" className={estilos.fotoDoAutorImagem} />
+                  </span>
+                ) : (
+                  <span className={estilos.iniciaisDoAutorFim} aria-hidden="true">{iniciaisDoNome(post.autorNome || "ABTE")}</span>
+                )}
+                <div>
+                  <p className={estilos.nomeDoAutorFim}>{post.autorNome || "ABTE"}</p>
+                  {post.autorBio && <p className={estilos.bioDoAutor}>{post.autorBio}</p>}
+                </div>
+              </aside>
             )}
           </article>
         </div>

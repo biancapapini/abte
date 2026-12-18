@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Public_Sans } from "next/font/google";
 import "./globals.css";
+import "@/styles/refinamento.css";
 
 // Public Sans auto-hospedada pelo Next.js: o arquivo da fonte é baixado no
 // build e servido pelo próprio site, sem requisição ao Google no navegador.

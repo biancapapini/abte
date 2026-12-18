@@ -51,6 +51,7 @@ const conversorPost = conversorDeLeitura<Post>((id, campos) => ({
   imagem: texto(campos.imagem),
   capaMidiaId: texto(campos.capaMidiaId) || null,
   autorNome: texto(campos.autorNome),
+  autorBio: texto(campos.autorBio),
   autorMidiaId: texto(campos.autorMidiaId) || null,
   conteudo: texto(campos.conteudo),
   formatoConteudo: campos.formatoConteudo === "markdown" ? "markdown" : "texto",

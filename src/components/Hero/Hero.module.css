@@ -633,3 +633,15 @@
 :is(.formatoComputador, .formatoTablet, .formatoCelular) .subtituloDoBanner {
   font-size: var(--font-size-text-lg-previa);
 }
+
+/* Refinamento (18/12/2026): zoom lento (Ken Burns) na imagem do slide ativo; o texto e os controles não se mexem */
+@media (prefers-reduced-motion: no-preference) {
+  .ativo img {
+    animation: zoomLento 14s ease-out both;
+  }
+}
+
+@keyframes zoomLento {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}

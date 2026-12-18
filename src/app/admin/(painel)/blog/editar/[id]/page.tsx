@@ -30,7 +30,7 @@ export default async function PaginaEditarPost({ params }: { params: Promise<{ i
       {post.excluidoEm && <AvisoDeLixeira colecao="posts" id={post.id} />}
       <FormularioPost
         acao={atualizarPost}
-        post={{ id: post.id, titulo: post.titulo, imagem: post.imagem, conteudo: post.conteudo, categoria: post.categoria, tags: post.tags, formatoConteudo: post.formatoConteudo, autorNome: post.autorNome, dataDePublicacao: post.publicadoEm ? post.publicadoEm.toLocaleDateString("sv-SE", { timeZone: "America/Recife" }) : undefined }}
+        post={{ id: post.id, titulo: post.titulo, imagem: post.imagem, conteudo: post.conteudo, categoria: post.categoria, tags: post.tags, formatoConteudo: post.formatoConteudo, autorNome: post.autorNome, autorBio: post.autorBio, dataDePublicacao: post.publicadoEm ? post.publicadoEm.toLocaleDateString("sv-SE", { timeZone: "America/Recife" }) : undefined }}
         capa={capa}
         fotoDoAutor={fotoDoAutor}
         categorias={opcoesDeCategoriaNoPainel(categorias)}

@@ -15,6 +15,8 @@ export type Post = {
   // Autor do post (14/12/2026): nome e foto da biblioteca (sem foto, a página
   // mostra as iniciais). Vazio: a página mostra "ABTE".
   autorNome: string;
+  // Mini currículo do autor, mostrado no fim do post (até 600 caracteres).
+  autorBio: string;
   autorMidiaId: string | null;
   conteudo: string;
   // "markdown": conteudo em Markdown restrito (posts importados do site

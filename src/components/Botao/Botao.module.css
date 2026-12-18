@@ -132,3 +132,35 @@
 .envio:active {
   transform: translateY(1px);
 }
+
+/* Refinamento (18/12/2026): botões com degradê sutil, elevação suave e resposta ao toque */
+.botao {
+  transition: background 250ms var(--suave, ease-out), transform 250ms var(--suave, ease-out), box-shadow 250ms var(--suave, ease-out);
+}
+
+.primario {
+  background-image: var(--degrade-marca);
+}
+
+.primario:hover {
+  background-image: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primario:hover,
+  .secundario:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-flutuante);
+  }
+}
+
+.botao:active {
+  transform: scale(0.98);
+  box-shadow: none;
+}
+
+.link:hover,
+.link:active {
+  transform: none;
+  box-shadow: none;
+}

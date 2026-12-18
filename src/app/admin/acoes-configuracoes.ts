@@ -10,8 +10,8 @@
 import { revalidatePath, updateTag } from "next/cache";
 import { autorDaAlteracao, exigirPapelDoPainel } from "@/lib/auth/sessao";
 import { firestoreAdmin } from "@/lib/firebase/servidor";
-import { salvarArtigosAtivo, salvarPix } from "@/lib/gravacao/site";
-import { ETIQUETA_DO_SITE, lerArtigosAtivoDoFormulario, lerPixDoFormulario } from "@/lib/site/configuracoes";
+import { salvarArtigosAtivo, salvarAviso, salvarPix } from "@/lib/gravacao/site";
+import { ETIQUETA_DO_SITE, lerArtigosAtivoDoFormulario, lerAvisoDoFormulario, lerPixDoFormulario } from "@/lib/site/configuracoes";
 
 export type RespostaDasConfiguracoes = { ok: boolean; mensagem: string; erros?: Record<string, string> } | null;
 
@@ -47,6 +47,20 @@ export async function salvarDoacoesPorPix(_anterior: RespostaDasConfiguracoes, d
     return { ok: true, mensagem: lido.pix ? "Pix salvo. A página Doe para a ABTE já mostra a chave." : "Pix removido. A página Doe para a ABTE volta ao texto provisório." };
   } catch (erro) {
     console.error("Falha ao salvar o Pix:", erro);
+    return { ok: false, mensagem: ERRO_GENERICO };
+  }
+}
+
+export async function salvarAvisoEmDestaque(_anterior: RespostaDasConfiguracoes, dados: FormData): Promise<RespostaDasConfiguracoes> {
+  const usuario = await exigirPapelDoPainel("configuracoes.editar");
+  const lido = lerAvisoDoFormulario(Object.fromEntries(dados.entries()));
+  if (!lido.ok) return { ok: false, mensagem: lido.mensagem };
+  try {
+    await salvarAviso(firestoreAdmin(), lido.aviso, autorDaAlteracao(usuario));
+    atualizarSite();
+    return { ok: true, mensagem: lido.aviso.ativo ? "Aviso ligado. Ele já aparece na página inicial (respeitando as datas, se houver)." : "Aviso desligado. A página inicial não mostra mais o pop-up." };
+  } catch (erro) {
+    console.error("Falha ao salvar o aviso em destaque:", erro);
     return { ok: false, mensagem: ERRO_GENERICO };
   }
 }

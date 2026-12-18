@@ -18,13 +18,13 @@ test("menu principal: Quem Somos primeiro, antes de Profissionais", () => {
       ["Contato", "/contato"],
     ],
   );
-  assert.equal(MENU_PRINCIPAL[0].submenu, undefined);
+  assert.deepEqual(MENU_PRINCIPAL[0].submenu?.map((sub) => sub.href), ["/#quem-somos", "/nossa-historia", "/diretoria"]);
 });
 
 test("coluna Menu do rodapé: Quem Somos primeiro", () => {
   assert.deepEqual(
     RODAPE_MENU.map((link) => link.rotulo),
-    ["Quem Somos", "Profissionais", "Blog", "Artigos", "Loja", "Contato"],
+    ["Quem Somos", "Nossa história", "Diretoria", "Profissionais", "Blog", "Artigos", "Loja", "Contato"],
   );
   assert.equal(RODAPE_MENU[0].href, "/#quem-somos");
 });

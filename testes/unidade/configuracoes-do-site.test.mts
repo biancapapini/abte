@@ -6,6 +6,9 @@ import { readFileSync } from "node:fs";
 import { describe, test } from "node:test";
 import { decidirAcessoAoPainel, papelPodeExecutar } from "../../src/lib/auth/papeis.ts";
 import {
+  AVISO_VAZIO,
+  avisoVisivel,
+  lerAvisoDoFormulario,
   CONFIGURACAO_PADRAO_DO_SITE,
   camposAlteradosDoPix,
   lerPixDoFormulario,
@@ -24,13 +27,13 @@ const MENU = [
   { rotulo: "Blog", href: "/blog" },
   { rotulo: "Artigos", href: "/artigos" },
 ];
-const INATIVO = { artigosAtivo: false, pix: null };
+const INATIVO = { artigosAtivo: false, pix: null, aviso: AVISO_VAZIO };
 
 describe("Configurações do site", () => {
   test("sem documento ou com valor estranho: Artigos no site (padrão de antes)", () => {
     assert.deepEqual(lerConfiguracaoDoSite(undefined), CONFIGURACAO_PADRAO_DO_SITE);
-    assert.deepEqual(lerConfiguracaoDoSite({ artigosAtivo: "não" }), { artigosAtivo: true, pix: null });
-    assert.deepEqual(lerConfiguracaoDoSite({ artigosAtivo: false }), { artigosAtivo: false, pix: null });
+    assert.deepEqual(lerConfiguracaoDoSite({ artigosAtivo: "não" }), { artigosAtivo: true, pix: null, aviso: AVISO_VAZIO });
+    assert.deepEqual(lerConfiguracaoDoSite({ artigosAtivo: false }), { artigosAtivo: false, pix: null, aviso: AVISO_VAZIO });
   });
 
   test("caminhos dos Artigos públicos; o painel não conta", () => {
@@ -117,5 +120,26 @@ describe("Doações por Pix (estático)", () => {
     assert.deepEqual(camposAlteradosDoPix(pix, { ...pix, orientacao: "Obrigado" }), ["orientação"]);
     assert.deepEqual(camposAlteradosDoPix(pix, null), ["chave Pix removida"]);
     assert.deepEqual(camposAlteradosDoPix(pix, pix), []);
+  });
+});
+
+describe("aviso em destaque (pop-up da home)", () => {
+  const base = { ativo: "sim", titulo: "Junho Laranja", texto: "Palestra aberta.", botaoTexto: "Saiba mais", botaoLink: "/blog", inicio: "2026-06-01", fim: "2026-06-30" };
+  test("valida o formulário", () => {
+    assert.equal(lerAvisoDoFormulario(base).ok, true);
+    assert.equal(lerAvisoDoFormulario({ ...base, botaoLink: "javascript:alert(1)" }).ok, false);
+    assert.equal(lerAvisoDoFormulario({ ...base, botaoTexto: "" }).ok, false);
+    assert.equal(lerAvisoDoFormulario({ ...base, fim: "2026-05-01" }).ok, false);
+    assert.equal(lerAvisoDoFormulario({ ...base, titulo: "", texto: "" }).ok, false);
+    assert.equal(lerAvisoDoFormulario({ ativo: "nao" }).ok, true);
+  });
+  test("aparece só ligado e dentro das datas", () => {
+    const lido = lerAvisoDoFormulario(base);
+    assert.ok(lido.ok);
+    if (!lido.ok) return;
+    assert.equal(avisoVisivel(lido.aviso, "2026-06-15"), true);
+    assert.equal(avisoVisivel(lido.aviso, "2026-05-31"), false);
+    assert.equal(avisoVisivel(lido.aviso, "2026-07-01"), false);
+    assert.equal(avisoVisivel({ ...lido.aviso, ativo: false }, "2026-06-15"), false);
   });
 });

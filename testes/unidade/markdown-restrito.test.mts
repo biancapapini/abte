@@ -24,7 +24,7 @@ describe("Markdown restrito: subconjunto", () => {
       { tipo: "lista", numerada: false, inicio: 1, itens: [[texto("a")], [texto("b")]] },
       { tipo: "lista", numerada: true, inicio: 3, itens: [[texto("c")], [texto("d")]] },
       { tipo: "citacao", paragrafos: [[texto("dito")], [texto("mais")]] },
-      { tipo: "imagem", alt: "Descrição", midia: "abc123" },
+      { tipo: "imagem", alt: "Descrição", midia: "abc123", tamanho: null },
     ]);
     assert.deepEqual(midiasDoMarkdown(blocos), ["abc123"]);
   });
@@ -138,4 +138,11 @@ describe("Markdown restrito: segurança", () => {
     const blocos = lerMarkdownRestrito("a".repeat(300_000));
     assert.equal(textoDoMarkdown(blocos).join("").length, 200_000);
   });
+});
+
+test("Markdown restrito: tamanho opcional da imagem", () => {
+  const [pequena, media, grande] = lerMarkdownRestrito('![a](midia:x "pequena")\n\n![b](midia:y "media")\n\n![c](midia:z)');
+  assert.equal(pequena.tipo === "imagem" && pequena.tamanho, "pequena");
+  assert.equal(media.tipo === "imagem" && media.tamanho, "media");
+  assert.equal(grande.tipo === "imagem" && grande.tamanho, null);
 });

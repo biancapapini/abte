@@ -19,7 +19,15 @@ export type ItemDoMenu = {
 // clique é tratado por NavegacaoPorAncora (rola na home; de outra página,
 // vai para a home e rola até a seção).
 export const MENU_PRINCIPAL: ItemDoMenu[] = [
-  { rotulo: "Quem Somos", href: "/#quem-somos" },
+  {
+    rotulo: "Quem Somos",
+    href: "/#quem-somos",
+    submenu: [
+      { rotulo: "Quem somos", href: "/#quem-somos" },
+      { rotulo: "Nossa história", href: "/nossa-historia" },
+      { rotulo: "Diretoria", href: "/diretoria" },
+    ],
+  },
   {
     rotulo: "Profissionais",
     href: "/profissionais",
@@ -53,6 +61,8 @@ export const CHAMADA_DOACAO: LinkDeNavegacao = { rotulo: "Doe para a ABTE", href
 // Rodapé
 export const RODAPE_MENU: LinkDeNavegacao[] = [
   { rotulo: "Quem Somos", href: "/#quem-somos" },
+  { rotulo: "Nossa história", href: "/nossa-historia" },
+  { rotulo: "Diretoria", href: "/diretoria" },
   { rotulo: "Profissionais", href: "/profissionais" },
   { rotulo: "Blog", href: "/blog" },
   { rotulo: "Artigos", href: "/artigos" },

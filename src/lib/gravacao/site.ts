@@ -4,7 +4,7 @@
 // papel antes. O registro leva só o nome do campo, nunca o valor.
 import { FieldValue, type Firestore } from "firebase-admin/firestore";
 import { registrarNaTransacao, type AutorDaAlteracao } from "../log/alteracoes.ts";
-import { COLECAO_DE_CONFIGURACOES, DOCUMENTO_DO_SITE, camposAlteradosDoPix, lerConfiguracaoDoSite, type ChavePix } from "../site/configuracoes.ts";
+import { COLECAO_DE_CONFIGURACOES, DOCUMENTO_DO_SITE, camposAlteradosDoPix, lerConfiguracaoDoSite, type AvisoEmDestaque, type ChavePix } from "../site/configuracoes.ts";
 
 function referencia(db: Firestore) {
   return db.collection(COLECAO_DE_CONFIGURACOES).doc(DOCUMENTO_DO_SITE);
@@ -42,5 +42,22 @@ export async function salvarPix(db: Firestore, pix: ChavePix | null, autor: Auto
       resumo: alterados.length > 0 ? `Doações por Pix: ${alterados.join(", ")}.` : "Doações por Pix salvas sem alterações.",
     });
     return { ok: true, alterados };
+  });
+}
+
+// Aviso em destaque (pop-up da home). O registro diz só se ligou ou desligou e que o texto mudou, nunca o texto.
+export async function salvarAviso(db: Firestore, aviso: AvisoEmDestaque, autor: AutorDaAlteracao): Promise<{ ok: true }> {
+  return db.runTransaction(async (transacao) => {
+    const antes = lerConfiguracaoDoSite((await transacao.get(referencia(db))).data()).aviso;
+    const mudouTexto = JSON.stringify({ ...antes, ativo: false }) !== JSON.stringify({ ...aviso, ativo: false });
+    transacao.set(referencia(db), { aviso, atualizadoEm: FieldValue.serverTimestamp() }, { merge: true });
+    registrarNaTransacao(db, transacao, autor, {
+      colecao: COLECAO_DE_CONFIGURACOES,
+      documentoId: DOCUMENTO_DO_SITE,
+      acao: "editar",
+      campos: ["aviso"],
+      resumo: antes.ativo !== aviso.ativo ? (aviso.ativo ? "Aviso em destaque ligado." : "Aviso em destaque desligado.") : mudouTexto ? "Aviso em destaque alterado." : "Aviso em destaque salvo sem alterações.",
+    });
+    return { ok: true };
   });
 }

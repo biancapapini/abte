@@ -27,7 +27,7 @@ export type Bloco =
   | { tipo: "titulo"; nivel: 2 | 3; trechos: Trecho[] }
   | { tipo: "lista"; numerada: boolean; inicio: number; itens: Trecho[][] }
   | { tipo: "citacao"; paragrafos: Trecho[][] }
-  | { tipo: "imagem"; alt: string; midia: string };
+  | { tipo: "imagem"; alt: string; midia: string; tamanho: "pequena" | "media" | "grande" | null };
 
 // Limites contra conteúdo exagerado (o conteúdo vem do painel e da migração).
 export const LIMITE_DE_CARACTERES = 200_000;
@@ -35,7 +35,8 @@ const LIMITE_DO_ENDERECO = 2_000;
 const LIMITE_DO_ID_DA_MIDIA = 200;
 
 const PONTUACAO = /[!-/:-@[-`{-~]/;
-const LINHA_DE_IMAGEM = /^!\[((?:\\.|[^\]\\])*)\]\(midia:([A-Za-z0-9:._~-]+)\)$/;
+// Tamanho opcional entre aspas depois do id: ![alt](midia:ID "pequena"). Sem ele, a imagem ocupa a largura do texto.
+const LINHA_DE_IMAGEM = /^!\[((?:\\.|[^\]\\])*)\]\(midia:([A-Za-z0-9:._~-]+)(?: "(pequena|media|grande)")?\)$/;
 const ITEM = /^- (.*)$/;
 const ITEM_NUMERADO = /^(\d{1,9})\. (.*)$/;
 
@@ -203,7 +204,7 @@ export function lerMarkdownRestrito(conteudo: string): Bloco[] {
       else blocos.push({ tipo: "citacao", paragrafos: [lerTrechos(texto)] });
     } else if (imagem && imagem[2].length <= LIMITE_DO_ID_DA_MIDIA) {
       fecharParagrafo();
-      blocos.push({ tipo: "imagem", alt: semEscapes(imagem[1]).trim(), midia: imagem[2] });
+      blocos.push({ tipo: "imagem", alt: semEscapes(imagem[1]).trim(), midia: imagem[2], tamanho: (imagem[3] as "pequena" | "media" | "grande" | undefined) ?? null });
     } else {
       paragrafo.push(linha);
     }
