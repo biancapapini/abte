@@ -100,9 +100,9 @@ html body [class*="_hero"]::after {
   position: absolute;
   inset: auto 0 -1px;
   z-index: 3;
-  height: clamp(36px, 6vw, 100px);
+  height: clamp(60px, 9vw, 150px);
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23E0F2F7' d='M0 62C180 18 340 8 520 34s340 60 540 36c160-19 290-52 380-30v60H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%2376ACF5' fill-opacity='.3' d='M0 38C200 6 380 4 560 30s360 56 560 30c140-18 230-40 320-26v66H0z'/%3E%3Cpath fill='%23B9DCEB' fill-opacity='.7' d='M0 52C190 16 350 10 530 36s340 58 540 34c160-19 290-50 370-30v60H0z'/%3E%3Cpath fill='%23E0F2F7' d='M0 66C180 30 340 22 520 46s340 52 540 30c160-17 290-42 380-24v48H0z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 html body [class*="_dotsContainer"], html body [class*="_controles"] { z-index: 6; }
 @media (prefers-reduced-motion: no-preference) {
