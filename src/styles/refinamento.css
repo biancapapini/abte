@@ -3,7 +3,8 @@
    Tudo é desligado com "reduzir movimento" (regra global do globals.css). */
 :root {
   /* Degradês sutis, sempre entre cores já aprovadas da marca */
-  --degrade-claro: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+  /* Brilho suave no centro; as bordas voltam à cor da página, sem emenda com a seção vizinha */
+  --degrade-claro: radial-gradient(ellipse 90% 70% at 50% 50%, color-mix(in srgb, var(--color-bg-alt) 45%, var(--color-bg)) 0%, var(--color-bg-alt) 100%);
   --degrade-suave: linear-gradient(135deg, var(--color-surface-soft) 0%, color-mix(in srgb, var(--color-surface-soft) 55%, var(--color-bg)) 100%);
   --degrade-forte: linear-gradient(135deg, var(--color-surface-strong) 0%, color-mix(in srgb, var(--color-surface-strong) 70%, var(--color-surface-soft)) 100%);
   --degrade-marca: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 80%, var(--color-placeholder)) 100%);
