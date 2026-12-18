@@ -328,3 +328,4 @@ html body [class*="_rodape"] [class*="_rede"] [class*="_icone"] {
 @media (min-width: 1024px) {
   html body [class*="_hero"] :is([class*="_textoEsquerda"], [class*="_textoDireita"], [class*="_textoCentro"]) { background: none; }
 }
+html body #mutiroes [class*="_card"]:has([class*="_numero"])::before { background: var(--color-on-primary); }
