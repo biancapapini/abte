@@ -155,7 +155,7 @@ html body [class*="_imagemContainer"] img { transition: transform 900ms var(--su
 }
 
 /* Rodapé: degradê e topo arredondado */
-html body [class*="_rodape"]:is([class*="_rodape "], [class$="_rodape"]) {
+html body footer[class*="_rodape"]:is([class*="_rodape "], [class$="_rodape"]) {
   background: linear-gradient(160deg, color-mix(in srgb, var(--color-surface-soft) 55%, var(--color-bg)) 0%, var(--color-surface-soft) 100%);
   border-radius: 28px;
   box-shadow: var(--sombra-1);
@@ -268,15 +268,15 @@ html body #mutiroes [class*="_card"] {
 html body #mutiroes [class*="_numero"] { background: none; -webkit-text-fill-color: var(--color-on-primary); font-size: calc(var(--font-size-display) * 0.5); }
 
 /* Rodapé azul-escuro, com logo e textos em branco */
-html body [class*="_rodape"]:is([class*="_rodape "], [class$="_rodape"]) {
+html body footer[class*="_rodape"]:is([class*="_rodape "], [class$="_rodape"]) {
   background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
   color: var(--color-on-primary);
   border-radius: 32px;
   box-shadow: 0 30px 70px color-mix(in srgb, var(--color-primary) 40%, transparent);
 }
-html body [class*="_rodape"] :is(a, p, span, h2, h3, li, div) { color: var(--color-on-primary); }
+html body footer[class*="_rodape"] :is(a, p, span, h2, h3, li, div) { color: var(--color-on-primary); }
 html body [class*="_logoFooter"] { filter: brightness(0) invert(1); }
-html body [class*="_rodape"] svg { color: var(--color-on-primary); }
+html body footer[class*="_rodape"] svg { color: var(--color-on-primary); }
 
 /* Estatísticas: número colado na legenda, legenda em minúsculas e ícone em cada caixa */
 html body #mutiroes [class*="_card"]:has([class*="_numero"]) {
@@ -314,11 +314,11 @@ html body #mutiroes [class*="_posicao3"] { --ico: url("data:image/svg+xml,%3Csvg
 }
 
 /* Rodapé centralizado e ícone do Instagram branco */
-html body [class*="_rodape"] [class$="_coluna"] { align-items: center; text-align: center; }
-html body [class*="_rodape"] [class$="_colunas"] { align-items: flex-start; }
-html body [class*="_rodape"] [class*="_lista"] { align-items: center; text-align: center; padding: 0; }
-html body [class*="_rodape"] [class*="_rede"] { align-self: center; }
-html body [class*="_rodape"] [class*="_rede"] [class*="_icone"] {
+html body footer[class*="_rodape"] [class$="_coluna"] { align-items: center; text-align: center; }
+html body footer[class*="_rodape"] [class$="_colunas"] { align-items: flex-start; }
+html body footer[class*="_rodape"] [class*="_lista"] { align-items: center; text-align: center; padding: 0; }
+html body footer[class*="_rodape"] [class*="_rede"] { align-self: center; }
+html body footer[class*="_rodape"] [class*="_rede"] [class*="_icone"] {
   color: var(--color-bg); padding: 6px; width: 36px; height: 36px; border-radius: 50%;
   background: color-mix(in srgb, var(--color-bg) 18%, transparent);
 }
