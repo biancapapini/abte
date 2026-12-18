@@ -70,9 +70,9 @@ html body [class*="_menuFundoBranco"] {
   box-shadow: var(--sombra-1);
 }
 html body [class*="_comFundo"] {
-  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
-  backdrop-filter: blur(16px) saturate(170%);
-  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-primary) 8%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 96%, transparent);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-primary) 8%, transparent), 0 10px 30px -12px color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
 
 /* Botões: pílula com degradê, brilho e elevação */
