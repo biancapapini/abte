@@ -26,9 +26,9 @@ import type { ProdutoDoCard } from "@/components/CardProduto/CardProduto";
 import estilos from "./page.module.css";
 
 export const metadata = {
-  title: "Associação Brasileira de Tratamento da Escoliose | Tratando Escoliose",
+  title: "ABTE | Associação Brasileira de Tratamento da Escoliose",
   description:
-    "No site da Associação Brasileira de Tratamento da Escoliose | Tratando Escoliose você encontra informação confiável, profissionais certificados e apoio para pacientes e famílias. Reunimos conteúdos e profissionais referência nacional no tratamento conservador da escoliose.",
+    "No site da ABTE, Associação Brasileira de Tratamento da Escoliose, você encontra informação confiável, profissionais certificados e apoio para pacientes e famílias. Reunimos conteúdos e profissionais referência nacional no tratamento conservador da escoliose.",
 };
 
 // Missão, visão e valores da section "Quem Somos", na ordem da página.
