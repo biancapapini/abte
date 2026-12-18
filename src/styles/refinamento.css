@@ -415,3 +415,32 @@ html body #o-que-fazemos > div:first-child {
 }
 html body #o-que-fazemos > div:first-child > h2 { max-width: calc(var(--content-max) * 0.7); }
 html body #o-que-fazemos > div:first-child > p { margin: 0; max-width: calc(var(--content-max) / 2); font-size: var(--font-size-text-xl); line-height: 1.35; }
+
+/* ===== Celular: menu, rodapé e foto do banner (18/12/2026) ===== */
+@media (max-width: 1023px) {
+  /* Menu em tela cheia: tudo centralizado, com separadores e espaço enxuto */
+  html body [class*="_menu"][role="dialog"] [class*="_corpo"] { align-items: center; gap: var(--space-16); }
+  html body [class*="_menu"][role="dialog"] [class*="_lista"] { width: 100%; gap: 0; align-items: stretch; text-align: center; }
+  html body [class*="_menu"][role="dialog"] [class*="_lista"] > li { border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 14%, transparent); }
+  html body [class*="_menu"][role="dialog"] [class*="_lista"] > li:last-child { border-bottom: 0; }
+  html body [class*="_menu"][role="dialog"] [class*="_link"],
+  html body [class*="_menu"][role="dialog"] [class*="_botaoTexto"] { justify-content: center; text-align: center; min-height: 56px; }
+  html body [class*="_menu"][role="dialog"] [class*="_grupo"] { justify-content: center; }
+  html body [class*="_menu"][role="dialog"] [class*="_sublista"] { padding-left: 0; align-items: center; gap: 0; }
+  html body [class*="_menu"][role="dialog"] [class*="_corpo"] > a,
+  html body [class*="_menu"][role="dialog"] [class*="_corpo"] > div { align-self: center; }
+
+  /* Rodapé: links mais próximos (alvo de toque mantido) */
+  html body footer[class*="_rodape"] [class*="_lista"] { gap: 0; }
+  html body footer[class*="_rodape"] [class*="_coluna"] { gap: var(--space-8); }
+
+  /* Foto do banner: menos zoom (menos pixelada) e degradê branco maior */
+  html body [class*="_hero"] [class*="_areaDaImagem"] { max-height: 100vw; }
+  html body [class*="_hero"] [class*="_areaDaImagem"]::after { height: min(40%, calc(var(--space-96) * 2)); background: linear-gradient(to top, var(--color-bg) 8%, color-mix(in srgb, var(--color-bg) 70%, transparent) 45%, color-mix(in srgb, var(--color-bg) 0%, transparent)); }
+}
+@media (max-width: 767px) {
+  html body [class*="_hero"] { height: calc(100vw + 29rem); }
+}
+@media (max-width: 1023px) {
+  html body [class*="_menu"][role="dialog"] [class*="_corpo"] > nav { width: 100%; }
+}
