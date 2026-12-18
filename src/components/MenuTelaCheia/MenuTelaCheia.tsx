@@ -119,7 +119,7 @@ export function MenuTelaCheia({
 
               return (
                 <li key={item.rotulo}>
-                  {item.href ? (
+                  {item.href && !item.submenu?.length ? (
                     <span className={estilos.grupo}>
                       <Link href={item.href} className={classesDoLink} onClick={fechar}>
                         {item.rotulo}

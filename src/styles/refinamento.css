@@ -71,7 +71,6 @@ html body [class*="_menuFundoBranco"] {
 }
 html body [class*="_comFundo"] {
   background: color-mix(in srgb, var(--color-bg) 96%, transparent);
-  backdrop-filter: blur(18px);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--color-primary) 8%, transparent), 0 10px 30px -12px color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
 
@@ -444,3 +443,6 @@ html body #o-que-fazemos > div:first-child > p { margin: 0; max-width: calc(var(
 @media (max-width: 1023px) {
   html body [class*="_menu"][role="dialog"] [class*="_corpo"] > nav { width: 100%; }
 }
+
+/* backdrop-filter no header prendia o menu em tela cheia (position: fixed) ao tamanho do header */
+html body header[class*="_comFundo"], html body [class*="_comFundo"] { backdrop-filter: none; -webkit-backdrop-filter: none; }

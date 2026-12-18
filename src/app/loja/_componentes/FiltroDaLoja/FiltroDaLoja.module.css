@@ -480,3 +480,43 @@
     min-height: var(--control-min-height-mobile);
   }
 }
+
+/* Celular: barra organizada em duas linhas, sem itens soltos (18/12/2026) */
+@media (max-width: 767px) {
+  .barra {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+    padding: var(--space-16);
+  }
+
+  .resumo {
+    justify-content: space-between;
+  }
+
+  .acoesDaBarra {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+    padding-top: var(--space-16);
+    border-top: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+  }
+
+  .acoesDaBarra nav ul {
+    justify-content: center;
+    gap: var(--space-24);
+  }
+
+  .ordenar {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .seletor {
+    flex: 1;
+  }
+
+  .selecao {
+    width: 100%;
+  }
+}
