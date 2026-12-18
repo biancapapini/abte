@@ -6,7 +6,7 @@
 
 .container {
   padding-bottom: var(--section-space);
-  max-width: 800px;
+  max-width: 1120px;
 }
 
 /* flex: o link fica no alto da linha, sem a sobra da entrelinha */
@@ -30,7 +30,7 @@
    tamanho da fonte (o "ch" da Public Sans mede cerca de 0,54 em), de 448px
    (fonte de 32px) a 672px (fonte de 48px). */
 .cabecalho .titulo {
-  max-width: calc(var(--font-size-h2) * 14);
+  max-width: none;
   color: var(--color-primary);
   font-size: var(--font-size-h2);
   font-weight: var(--font-weight-semibold);

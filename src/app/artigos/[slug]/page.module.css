@@ -6,7 +6,7 @@
 
 .container {
   padding-bottom: var(--section-space);
-  max-width: 800px;
+  max-width: 1120px;
 }
 
 /* flex: o link fica no alto da linha, sem a sobra da entrelinha */
