@@ -222,3 +222,109 @@ html body [class*="_play"] {
 html body [class*="_card"]:has([class*="_numero"]) { min-height: auto; justify-content: center; gap: var(--space-8); padding: var(--space-24) var(--space-16); }
 html body [class*="_numero"] { flex: 0 0 auto; margin: 0; line-height: 1; }
 html body [class*="_grade"]:has([class*="_numero"]) { grid-template-rows: repeat(2, 1fr); height: 100%; }
+
+/* ===== Segunda passada (mais presença) ===== */
+
+/* Títulos de seção maiores */
+html body [class*="_tituloSecao"] { font-size: calc(var(--font-size-h2) * 1.18); }
+
+/* Ícones dos cartões de público em bolha branca */
+html body [class*="_iconeDestaque"] {
+  box-sizing: content-box;
+  padding: var(--space-16);
+  border-radius: 50%;
+  background: var(--color-bg);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+/* Faixa azul-escura de impacto: Mutirões que Transformam Vidas (o mesmo conteúdo, com contraste forte) */
+html body #mutiroes {
+  position: relative;
+  padding-block: var(--space-96);
+  margin-top: var(--space-64);
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+  box-shadow: 0 0 0 100vmax var(--color-primary-hover);
+  clip-path: inset(0 -100vmax);
+  color: var(--color-on-primary);
+}
+html body #mutiroes::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(50% 70% at 12% 0%, color-mix(in srgb, var(--color-surface-strong) 35%, transparent), transparent 70%), radial-gradient(40% 60% at 100% 100%, color-mix(in srgb, var(--color-placeholder) 55%, transparent), transparent 70%);
+}
+html body #mutiroes > * { position: relative; z-index: 1; }
+html body #mutiroes :is(h2, p, span, div) { color: var(--color-on-primary); }
+html body #mutiroes [class*="_tituloSecao"] { background: none; -webkit-text-fill-color: var(--color-on-primary); }
+html body #mutiroes [class*="_tituloSecao"]::after { background: var(--color-surface-strong); }
+html body #mutiroes [class*="_card"] {
+  background: color-mix(in srgb, var(--color-bg) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-bg) 28%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-bg) 30%, transparent), 0 18px 40px color-mix(in srgb, var(--color-black) 20%, transparent);
+  backdrop-filter: blur(10px);
+}
+html body #mutiroes [class*="_numero"] { background: none; -webkit-text-fill-color: var(--color-on-primary); font-size: calc(var(--font-size-display) * 0.5); }
+
+/* Rodapé azul-escuro, com logo e textos em branco */
+html body [class*="_rodape"]:is([class*="_rodape "], [class$="_rodape"]) {
+  background: linear-gradient(160deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+  color: var(--color-on-primary);
+  border-radius: 32px;
+  box-shadow: 0 30px 70px color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+html body [class*="_rodape"] :is(a, p, span, h2, h3, li, div) { color: var(--color-on-primary); }
+html body [class*="_logoFooter"] { filter: brightness(0) invert(1); }
+html body [class*="_rodape"] svg { color: var(--color-on-primary); fill: currentColor; }
+
+/* Estatísticas: número colado na legenda, legenda em minúsculas e ícone em cada caixa */
+html body #mutiroes [class*="_card"]:has([class*="_numero"]) {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; min-height: 0; padding: var(--space-24) var(--space-16);
+}
+html body #mutiroes [class*="_card"]:has([class*="_numero"]) p { margin: 0; }
+html body #mutiroes [class*="_card"]:has([class*="_numero"]) p:not([class*="_numero"]) {
+  line-height: 1.25; text-transform: lowercase; letter-spacing: 0.01em;
+}
+html body #mutiroes [class*="_card"]:has([class*="_numero"])::before {
+  content: ""; width: 40px; height: 40px; margin-bottom: 6px; background: currentColor; opacity: .85;
+  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+}
+html body #mutiroes [class*="_posicao0"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.2'/%3E%3Cpath d='M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6'/%3E%3Ccircle cx='17' cy='9' r='2.4'/%3E%3Cpath d='M16.5 14.2c2.6 0 4.5 2 4.5 4.8'/%3E%3C/svg%3E"); }
+html body #mutiroes [class*="_posicao1"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'/%3E%3Cpath d='M8 12h2l1.2-2 1.8 4 1.2-2H16'/%3E%3C/svg%3E"); }
+html body #mutiroes [class*="_posicao2"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='4.5' r='2'/%3E%3Cpath d='M12 8v13'/%3E%3Cpath d='M9.5 10.5c.8-.9 1.6-1.3 2.5-1.3s1.7.4 2.5 1.3'/%3E%3Cpath d='M10 12.5c1 1 1.4 2.200 1.200 3.500M14 12.500c-1 1-1.400 2.200-1.200 3.500M10.500 17c.5 1 .5 2 0 3M13.500 17c-.5 1-.5 2 0 3'/%3E%3C/svg%3E"); }
+html body #mutiroes [class*="_posicao3"] { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3v6a4 4 0 0 0 8 0V3'/%3E%3Cpath d='M10 13v2a4 4 0 0 0 8 0v-1'/%3E%3Ccircle cx='18' cy='12' r='2'/%3E%3C/svg%3E"); }
+
+/* Banner: foto emoldurada em tamanho contido (esconde a baixa resolução), fundo em degradê da marca */
+@media (min-width: 1024px) {
+  html body [class*="_hero"] {
+    background:
+      radial-gradient(60% 70% at 78% 40%, color-mix(in srgb, var(--color-primary) 22%, transparent), transparent 70%),
+      radial-gradient(50% 60% at 8% 90%, color-mix(in srgb, var(--color-bg-alt) 90%, transparent), transparent 70%),
+      linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);
+  }
+  html body [class*="_hero"] img[class*="_imagem"] {
+    inset: auto; right: clamp(48px, 7vw, 140px); top: 54%; transform: translateY(-50%);
+    width: min(44vw, 780px); height: min(66%, 640px); max-width: none;
+    border-radius: 32px; object-fit: cover;
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-bg) 70%, transparent), 0 40px 80px -20px color-mix(in srgb, var(--color-primary) 45%, transparent);
+  }
+  html body [class*="_hero"] [class*="_ativo"] img[class*="_imagem"] { animation: none; }
+}
+
+/* Rodapé centralizado e ícone do Instagram branco */
+html body [class*="_rodape"] [class*="_coluna"] { align-items: center; text-align: center; }
+html body [class*="_rodape"] [class*="_lista"] { align-items: center; text-align: center; padding: 0; }
+html body [class*="_rodape"] [class*="_rede"] { align-self: center; }
+html body [class*="_rodape"] [class*="_rede"] [class*="_icone"] {
+  color: var(--color-bg); padding: 6px; width: 36px; height: 36px; border-radius: 50%;
+  background: color-mix(in srgb, var(--color-bg) 18%, transparent);
+}
+/* Banner: a foto precisa de posição absoluta dentro do slide */
+@media (min-width: 1024px) {
+  html body [class*="_hero"] img[class*="_imagem"] { position: absolute; }
+}
+@media (min-width: 1024px) {
+  html body [class*="_hero"] :is([class*="_textoEsquerda"], [class*="_textoDireita"], [class*="_textoCentro"]) { background: none; }
+}
