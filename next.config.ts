@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
       perm("/blogtratandoescoliose", "/blog"),
       perm("/blogtratandoescoliose/:caminho*", "/blog"),
       perm("/cart-page", "/loja"),
+      perm("/profile/:caminho*", "/blog"),
       perm("/triagem", "/blog/triagem-da-escoliose-nas-escolas"),
       perm("/baixar-cartilha", "/loja"),
       perm("/category/:slug*", "/loja"),
