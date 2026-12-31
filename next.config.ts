@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
       perm("/especialidades", "/profissionais"),
       perm("/team", "/diretoria"),
       perm("/blogtratandoescoliose", "/blog"),
+      perm("/blogtratandoescoliose/:caminho*", "/blog"),
+      perm("/cart-page", "/loja"),
       perm("/triagem", "/blog/triagem-da-escoliose-nas-escolas"),
       perm("/baixar-cartilha", "/loja"),
       perm("/category/:slug*", "/loja"),
