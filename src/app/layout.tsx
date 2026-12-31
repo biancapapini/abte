@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   // Site público liberado para os buscadores (14/12/2026). Painel, conta da
   // loja e página de revisão seguem com noindex nas próprias páginas.
   metadataBase: new URL("https://www.abteescoliose.com.br"),
+  // Cada página aponta para si mesma sem parâmetros (ex.: ?lang=es), para o Google
+  // não tratar variações do endereço como cópias.
+  alternates: { canonical: "./" },
   applicationName: "ABTE",
   openGraph: { siteName: "ABTE" },
 };
