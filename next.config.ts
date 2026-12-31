@@ -15,6 +15,24 @@ const nextConfig: NextConfig = {
   // chega reduzida pelo navegador e o limite fica abaixo dos 4,5 MB por
   // requisição da Vercel (ver LIMITE_DO_ARQUIVO_EM_BYTES em src/lib/midia/regras.ts).
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
+  // Endereços de páginas do site antigo (Wix) que o Google ainda procura.
+  // Redirecionamento permanente para a página equivalente.
+  async redirects() {
+    const perm = (source: string, destination: string) => ({ source, destination, permanent: true });
+    return [
+      perm("/fisioterapeutas", "/profissionais?tag=Fisioterapeutas"),
+      perm("/medicos", "/profissionais?tag=M%C3%A9dicos"),
+      perm("/ortesistas", "/profissionais?tag=Ortesistas"),
+      perm("/psicologos", "/profissionais?tag=Psic%C3%B3logos"),
+      perm("/outros", "/profissionais?tag=Outros"),
+      perm("/especialidades", "/profissionais"),
+      perm("/team", "/diretoria"),
+      perm("/blogtratandoescoliose", "/blog"),
+      perm("/triagem", "/blog/triagem-da-escoliose-nas-escolas"),
+      perm("/baixar-cartilha", "/loja"),
+      perm("/category/:slug*", "/loja"),
+    ];
+  },
   async headers() {
     return [
       // Painel e página de revisão visual fora dos buscadores.
